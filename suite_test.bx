@@ -1,0 +1,57 @@
+/*
+  suite_test.bx: the JSONTestSuite parsing cases (testdata/JSONTestSuite,
+  github.com/nst/JSONTestSuite, MIT, see NOTICE).
+
+    y_ files must be accepted, n_ files refused; i_ files may go either
+    way, and must neither crash nor hang. Each is read as bytes, the way
+    a request body arrives.
+*/
+
+import fs
+import jsonvalue
+
+let SUITE = "testdata/JSONTestSuite"
+
+// Which way each i_ file goes with the default options; the README lists them.
+private fn outcome(name: String) -> String! {
+  let data = fs.read_bytes("{SUITE}/{name}")
+  match jsonvalue.parse_bytes(data, jsonvalue.Options()) {
+    ok(_) -> "accepted"
+    err(e) -> "refused: {e.message}"
+  }
+}
+
+fn test_y_files_are_accepted() -> ! {
+  var count = 0
+  for name in fs.list(SUITE) {
+    if name.starts_with("y_") {
+      let got = outcome(name)
+      assert(got == "accepted", "{name} was {got}")
+      count++
+    }
+  }
+  assert_eq(count, 95)
+}
+
+fn test_n_files_are_refused() -> ! {
+  var count = 0
+  for name in fs.list(SUITE) {
+    if name.starts_with("n_") {
+      let got = outcome(name)
+      assert(got != "accepted", "{name} was accepted")
+      count++
+    }
+  }
+  assert_eq(count, 188)
+}
+
+fn test_i_files_go_either_way() -> ! {
+  var lines: List[String] = []
+  for name in fs.list(SUITE) {
+    if name.starts_with("i_") {
+      lines.push("{name}: {outcome(name)}")
+    }
+  }
+  print(lines.join("\n"))
+  assert_eq(lines.len(), 35)
+}

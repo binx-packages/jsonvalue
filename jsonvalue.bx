@@ -1,0 +1,1943 @@
+/*
+  jsonvalue: JSON of any shape, as a tree.
+
+  BinX's own `json` module reads JSON into a type you know beforehand
+  (`let u: User? = json.decode(text)`). This package is for the rest:
+  webhooks whose keys change, configuration files, JSON Schema, template
+  data. It reads any JSON into a `Value`, lets you walk and change it,
+  and writes it back.
+
+    import jsonvalue
+
+    let order = jsonvalue.parse('{"city": "Montreal", "lines": [{"cents": 525}]}')?
+    print(order.get("city")?.as_string() ?? "")          // Montreal
+    print(order.path("lines[0].cents")?.as_int() ?? 0)   // 525
+    print(order.pointer("/lines/0/cents")?.encode() ?? "")
+
+  The reader follows RFC 8259 to the letter (the JSONTestSuite cases are
+  in the tests), keeps the order of an object's keys, keeps each number's
+  exact text, and stops at limits on depth, size, strings and items.
+
+  Contents:
+    - the value
+    - objects: Fields
+    - making values
+    - reading: parse
+    - numbers
+    - writing: encode
+    - paths: get, at, JSON Pointer, dotted paths
+    - equality
+    - small helpers
+*/
+
+// ================================================================ the value
+
+/*
+  A JSON value. Numbers keep the text they were written with, so a
+  23-digit id or `19.90` comes back exactly; read them with `as_int`,
+  `as_float` or `as_decimal`. Objects keep their keys in order.
+*/
+enum Value {
+  Null
+  Bool(on: Bool)
+  Number(text: String)
+  Str(s: String)
+  Arr(list: List[Value])
+  Obj(fields: Fields)
+
+  // "null", "boolean", "number", "string", "array" or "object".
+  fn kind(self) -> String {
+    match self {
+      Null -> "null"
+      Bool(_) -> "boolean"
+      Number(_) -> "number"
+      Str(_) -> "string"
+      Arr(_) -> "array"
+      Obj(_) -> "object"
+    }
+  }
+
+  fn is_null(self) -> Bool {
+    self.kind() == "null"
+  }
+
+  fn is_bool(self) -> Bool {
+    self.kind() == "boolean"
+  }
+
+  fn is_number(self) -> Bool {
+    self.kind() == "number"
+  }
+
+  fn is_string(self) -> Bool {
+    self.kind() == "string"
+  }
+
+  fn is_array(self) -> Bool {
+    self.kind() == "array"
+  }
+
+  fn is_object(self) -> Bool {
+    self.kind() == "object"
+  }
+
+  // A number with no fraction: 3, -12, 1.0 and 1e2 are; 1.5 isn't.
+  fn is_integer(self) -> Bool {
+    match self {
+      Number(t) -> canon(t).exp >= 0
+      _ -> false
+    }
+  }
+
+  // ---------------------------------------------------------------- reading a value as BinX
+
+  fn as_bool(self) -> Bool? {
+    match self {
+      Bool(b) -> b
+      _ -> none
+    }
+  }
+
+  fn as_string(self) -> String? {
+    match self {
+      Str(s) -> s
+      _ -> none
+    }
+  }
+
+  // The number as an Int: none for a fraction (1.5), a number out of
+  // range, or a value that isn't a number. 1.0 and 1e2 are whole.
+  fn as_int(self) -> Int? {
+    match self {
+      Number(t) -> int_of(t)
+      _ -> none
+    }
+  }
+
+  // The number as the nearest Float: none when it's out of range.
+  fn as_float(self) -> Float? {
+    match self {
+      Number(t) -> float_of(t)
+      _ -> none
+    }
+  }
+
+  // The number exactly, as a Decimal: none past 38 digits.
+  fn as_decimal(self) -> Decimal? {
+    match self {
+      Number(t) -> t.to_decimal()
+      _ -> none
+    }
+  }
+
+  // The number as it was written ("19.90", "1e3").
+  fn number_text(self) -> String? {
+    match self {
+      Number(t) -> t
+      _ -> none
+    }
+  }
+
+  // An array's items: none for anything else.
+  fn as_array(self) -> List[Value]? {
+    match self {
+      Arr(items) -> items
+      _ -> none
+    }
+  }
+
+  // An object's members: none for anything else.
+  fn as_object(self) -> Fields? {
+    match self {
+      Obj(f) -> f
+      _ -> none
+    }
+  }
+
+  // ---------------------------------------------------------------- inside arrays and objects
+
+  // How many items an array has, or members an object has; 0 otherwise.
+  fn len(self) -> Int {
+    match self {
+      Arr(items) -> items.len()
+      Obj(f) -> f.len()
+      _ -> 0
+    }
+  }
+
+  // An object's keys in order; [] for anything else.
+  fn keys(self) -> List[String] {
+    match self {
+      Obj(f) -> f.names
+      _ -> []
+    }
+  }
+
+  // An object's values in order, or an array's items; [] otherwise.
+  fn items(self) -> List[Value] {
+    match self {
+      Arr(items) -> items
+      Obj(f) -> f.vals
+      _ -> []
+    }
+  }
+
+  // An object's member: none when it's missing or this isn't an object.
+  fn get(self, key: String) -> Value? {
+    match self {
+      Obj(f) -> f.get(key)
+      _ -> none
+    }
+  }
+
+  // Whether an object has the key.
+  fn has(self, key: String) -> Bool {
+    match self {
+      Obj(f) -> f.find(key) >= 0
+      _ -> false
+    }
+  }
+
+  // An array's item, counted from 0; a negative index counts from the
+  // end (-1 is the last). none past the end or when this isn't an array.
+  fn at(self, i: Int) -> Value? {
+    match self {
+      Arr(items) -> {
+        let k = if i < 0 { items.len() + i } else { i }
+        if k < 0 or k >= items.len() {
+          return none
+        }
+        items[k]
+      }
+      _ -> none
+    }
+  }
+
+  // The value an RFC 6901 JSON Pointer names: "" is the whole value,
+  // "/lines/0/cents" goes through a key, an index and a key. none when
+  // nothing is there or the pointer is malformed.
+  fn pointer(self, ptr: String) -> Value? {
+    match pointer_parts(ptr) {
+      some(steps) -> walk_pointer(self, steps)
+      none -> none
+    }
+  }
+
+  /*
+    The value at a dotted path, as templates write it: "order.city",
+    "lines[0].cents", "lines.0.cents", `tags[-1]` (the last), and
+    `["a key.with dots"]` for keys a dot would split. none when nothing
+    is there or the path is malformed.
+  */
+  fn path(self, p: String) -> Value? {
+    match path_steps(p) {
+      some(steps) -> walk_path(self, steps)
+      none -> none
+    }
+  }
+
+  // ---------------------------------------------------------------- changed copies
+
+  // A copy of an object with `key` set to `v` (added at the end, or
+  // replaced where it is). Anything else becomes an object first.
+  fn with(self, key: String, v: Value) -> Value {
+    match self {
+      Obj(f) -> Obj(f.set(key, v))
+      _ -> Obj(Fields().set(key, v))
+    }
+  }
+
+  // A copy of an object without `key`; other values come back as they are.
+  fn without(self, key: String) -> Value {
+    match self {
+      Obj(f) -> Obj(f.without(key))
+      _ -> self
+    }
+  }
+
+  // A copy of an array with `v` added at the end. Anything else becomes
+  // an array first.
+  fn push(self, v: Value) -> Value {
+    match self {
+      Arr(items) -> {
+        var list = items
+        list.push(v)
+        Arr(list)
+      }
+      _ -> Arr([v])
+    }
+  }
+
+  /*
+    A copy with the value at JSON Pointer `ptr` set to `v`. The parent
+    must exist: in an object the key is added or replaced, in an array
+    the index is replaced, or "-" adds at the end (RFC 6902's `add`).
+    NotFound when the parent isn't there, Invalid for a bad pointer.
+  */
+  fn set_pointer(self, ptr: String, v: Value) -> Value! {
+    match pointer_parts(ptr) {
+      some(steps) -> set_steps(self, steps, 0, v)
+      none -> Invalid("\"{ptr}\" isn't a JSON Pointer: it must be empty or start with '/'", {"pointer": ptr})
+    }
+  }
+
+  // ---------------------------------------------------------------- writing and comparing
+
+  // Compact JSON text.
+  fn encode(self) -> String {
+    encode_with(self, EncodeOptions())
+  }
+
+  // JSON text indented with two spaces, one member per line.
+  fn pretty(self) -> String {
+    encode_with(self, EncodeOptions(indent: "  "))
+  }
+
+  // Equal as JSON Schema defines it: 1 equals 1.0, and objects are
+  // equal whatever the order of their keys.
+  fn equals(self, other: Value) -> Bool {
+    equal(self, other)
+  }
+}
+
+// ================================================================ objects: Fields
+
+// How many keys an object reaches before a Map index is kept for lookups.
+let INDEX_AT = 9
+
+/*
+  An object's members, in the order they were written. Small objects are
+  searched in order; from 9 keys on, a Map index makes lookups constant.
+*/
+type Fields {
+  names: List[String] = []
+  vals: List[Value] = []
+  index: Map[String, Int] = {}
+
+  fn len(self) -> Int {
+    self.names.len()
+  }
+
+  // Where `key` is, or -1.
+  fn find(self, key: String) -> Int {
+    if self.index.len() > 0 {
+      return self.index[key] ?? -1
+    }
+    for i in 0..self.names.len() {
+      if self.names[i] == key {
+        return i
+      }
+    }
+    -1
+  }
+
+  fn get(self, key: String) -> Value? {
+    let i = self.find(key)
+    if i < 0 {
+      return none
+    }
+    self.vals[i]
+  }
+
+  // The key and the value at position `i` (from 0).
+  fn name(self, i: Int) -> String {
+    self.names[i]
+  }
+
+  fn value(self, i: Int) -> Value {
+    self.vals[i]
+  }
+
+  // A copy with `key` set: replaced where it is, or added at the end.
+  fn set(self, key: String, v: Value) -> Fields {
+    var f = self
+    let i = self.find(key)
+    if i >= 0 {
+      f.vals[i] = v
+      return f
+    }
+    f.names.push(key)
+    f.vals.push(v)
+    if f.index.len() > 0 {
+      f.index[key] = f.names.len() - 1
+    } else if f.names.len() >= INDEX_AT {
+      f.index = index_of(f.names)
+    }
+    f
+  }
+
+  // A copy without `key`.
+  fn without(self, key: String) -> Fields {
+    let at = self.find(key)
+    if at < 0 {
+      return self
+    }
+    var names: List[String] = []
+    var vals: List[Value] = []
+    for i in 0..self.names.len() {
+      if i != at {
+        names.push(self.names[i])
+        vals.push(self.vals[i])
+      }
+    }
+    let index: Map[String, Int] = if names.len() >= INDEX_AT { index_of(names) } else { {} }
+    Fields(names: names, vals: vals, index: index)
+  }
+}
+
+// Each name's position.
+private fn index_of(names: List[String]) -> Map[String, Int] {
+  var m: Map[String, Int] = {}
+  for i in 0..names.len() {
+    m[names[i]] = i
+  }
+  m
+}
+
+// ================================================================ making values
+
+fn bool(b: Bool) -> Value {
+  Bool(b)
+}
+
+fn string(s: String) -> Value {
+  Str(s)
+}
+
+fn int(n: Int) -> Value {
+  Number("{n}")
+}
+
+// A Float as a number: NaN and the infinities have no JSON form and
+// become null, as JavaScript's JSON.stringify and BinX's json.encode do.
+fn float(x: Float) -> Value {
+  if x.is_nan() or x.abs() > 1.7976931348623157e308 {
+    return Null
+  }
+  Number("{x}")
+}
+
+// A Decimal as a number, with its scale: 19.90 stays "19.90".
+fn decimal(d: Decimal) -> Value {
+  Number("{d}")
+}
+
+// A number from its JSON text ("1e3", "-0.5"): Invalid when the text
+// isn't a JSON number.
+fn number(text: String) -> Value! {
+  if number_end(text, 0) != text.len() or text.len() == 0 {
+    return Invalid("\"{text}\" isn't a JSON number", {"number": text})
+  }
+  Number(text)
+}
+
+fn array(items: List[Value]) -> Value {
+  Arr(items)
+}
+
+// An empty object; add members with `.with(key, value)`.
+fn empty_object() -> Value {
+  Obj(Fields())
+}
+
+// A list of strings as an array of strings.
+fn strings(items: List[String]) -> Value {
+  var out: List[Value] = []
+  for s in items {
+    out.push(Str(s))
+  }
+  Arr(out)
+}
+
+/*
+  Any BinX value as a tree: Int, Float, Decimal, Bool, String, lists,
+  maps, optionals and your own types, the way `json.encode` writes them.
+
+    let t = jsonvalue.from(Order(city: "Montreal", cents: 1437))
+*/
+fn from(value: Json) -> Value {
+  parse(value) catch Null
+}
+
+// ---------------------------------------------------------------- builders
+
+/*
+  Builds an object a member at a time:
+
+    jsonvalue.object()
+      .string("city", "Montreal")
+      .int("people", 1762949)
+      .done()
+*/
+type ObjectBuilder {
+  fields: Fields = Fields()
+
+  fn value(self, key: String, v: Value) -> ObjectBuilder {
+    ObjectBuilder(self.fields.set(key, v))
+  }
+
+  fn string(self, key: String, s: String) -> ObjectBuilder {
+    self.value(key, Str(s))
+  }
+
+  fn int(self, key: String, n: Int) -> ObjectBuilder {
+    self.value(key, int(n))
+  }
+
+  fn float(self, key: String, x: Float) -> ObjectBuilder {
+    self.value(key, float(x))
+  }
+
+  fn decimal(self, key: String, d: Decimal) -> ObjectBuilder {
+    self.value(key, decimal(d))
+  }
+
+  fn bool(self, key: String, b: Bool) -> ObjectBuilder {
+    self.value(key, Bool(b))
+  }
+
+  fn done(self) -> Value {
+    Obj(self.fields)
+  }
+}
+
+fn object() -> ObjectBuilder {
+  ObjectBuilder()
+}
+
+// Builds an array an item at a time: `jsonvalue.list().string("Laval").int(3).done()`.
+type ArrayBuilder {
+  list: List[Value] = []
+
+  fn value(self, v: Value) -> ArrayBuilder {
+    var b = self
+    b.list.push(v)
+    b
+  }
+
+  fn string(self, s: String) -> ArrayBuilder {
+    self.value(Str(s))
+  }
+
+  fn int(self, n: Int) -> ArrayBuilder {
+    self.value(int(n))
+  }
+
+  fn float(self, x: Float) -> ArrayBuilder {
+    self.value(float(x))
+  }
+
+  fn decimal(self, d: Decimal) -> ArrayBuilder {
+    self.value(decimal(d))
+  }
+
+  fn bool(self, b: Bool) -> ArrayBuilder {
+    self.value(Bool(b))
+  }
+
+  fn done(self) -> Value {
+    Arr(self.list)
+  }
+}
+
+fn list() -> ArrayBuilder {
+  ArrayBuilder()
+}
+
+// ================================================================ reading: parse
+
+/*
+  How strictly and how far `parse_with` reads. The defaults follow
+  RFC 8259 and accept everything it allows.
+*/
+type Options {
+  // A key written twice in one object: "last" keeps the last value (at
+  // the first one's place, as JavaScript and Go do), "first" keeps the
+  // first, "error" refuses the text.
+  duplicates: String = "last"
+
+  // Arrays and objects inside each other at most this deep.
+  max_depth: Int = 512
+
+  // The whole text at most this many bytes (0: no limit).
+  max_size: Int = 67108864
+
+  // One string at most this many bytes, once read (0: no limit).
+  max_string: Int = 0
+
+  // One array or object at most this many items (0: no limit).
+  max_items: Int = 0
+
+  // A \uD800 without its pair: "replace" writes U+FFFD, as Go and
+  // JavaScript do; "error" refuses the text.
+  lone_surrogates: String = "replace"
+
+  // Bytes that aren't UTF-8 inside a string: "error" refuses the text
+  // (RFC 8259 requires UTF-8); "replace" writes U+FFFD for each.
+  invalid_utf8: String = "error"
+
+  // Accept a UTF-8 byte order mark at the start (RFC 8259 lets a reader
+  // ignore one; most refuse it).
+  allow_bom: Bool = false
+}
+
+// What every read carries: the text, its length and the options.
+type Ctx {
+  s: String
+  n: Int
+  o: Options
+}
+
+// A value read, and where the text after it starts.
+type Got {
+  value: Value
+  at: Int
+}
+
+/*
+  Reads JSON text. Invalid when it isn't JSON, with the line and the
+  column (both from 1, the column in characters) in the message and in
+  the failure's fields "line", "column" and "offset" (bytes from 0).
+*/
+fn parse(text: String) -> Value! {
+  parse_with(text, Options())
+}
+
+fn parse_with(text: String, o: Options) -> Value! {
+  let cx = Ctx(text, text.len(), o)
+  if o.max_size > 0 and cx.n > o.max_size {
+    fail(cx, 0, "the text is {cx.n} bytes, more than the limit of {o.max_size}")?
+  }
+  var start = 0
+  if o.allow_bom and cx.n >= 3 and text.byte(0) == 0xEF and text.byte(1) == 0xBB and text.byte(2) == 0xBF {
+    start = 3
+  }
+  let i = skip_space(cx, start)
+  if i >= cx.n {
+    fail(cx, i, "there is no JSON value: the text is empty")?
+  }
+  let got = read_value(cx, i, 0)
+  let end = skip_space(cx, got.at)
+  if end < cx.n {
+    fail(cx, end, "{found(cx, end)} after the JSON value: only one value is allowed")?
+  }
+  got.value
+}
+
+/*
+  The same, from bytes (a file read with fs.read_bytes, a request body).
+  Bytes that aren't UTF-8 are refused, or replaced with U+FFFD when
+  `invalid_utf8` is "replace".
+*/
+fn parse_bytes(data: Bytes, o: Options) -> Value! {
+  match data.to_string() {
+    some(text) -> parse_with(text, o)
+    none -> {
+      let text = repaired(data)
+      if o.invalid_utf8 != "replace" {
+        let at = first_bad_utf8(data)
+        fail(Ctx(text, text.len(), o), at, "byte 0x{hex2(data.byte(at))} isn't UTF-8: JSON text must be UTF-8")?
+      }
+      parse_with(text, o)
+    }
+  }
+}
+
+// Bytes as text, each byte that isn't UTF-8 replaced with U+FFFD; past
+// the first one when the options refuse them, so the reader says where.
+private fn repaired(data: Bytes) -> String {
+  var out: List[Int] = []
+  var i = 0
+  while i < data.len() {
+    let size = utf8_size_bytes(data, i)
+    if size == 0 {
+      out.push(0xEF)
+      out.push(0xBF)
+      out.push(0xBD)
+      i += 1
+      continue
+    }
+    for k in 0..size {
+      out.push(data.byte(i + k))
+    }
+    i += size
+  }
+  String.from_bytes(out) ?? ""
+}
+
+// Where the first byte that isn't UTF-8 is.
+private fn first_bad_utf8(data: Bytes) -> Int {
+  var i = 0
+  while utf8_size_bytes(data, i) > 0 {
+    i += utf8_size_bytes(data, i)
+  }
+  i
+}
+
+// utf8_size, for Bytes, with ASCII counted as 1.
+private fn utf8_size_bytes(data: Bytes, i: Int) -> Int {
+  let n = data.len()
+  if i >= n {
+    return 0
+  }
+  let c = data.byte(i)
+  if c < 0x80 {
+    return 1
+  }
+  var need = 0
+  var low = 0x80
+  var high = 0xBF
+  if c >= 0xC2 and c <= 0xDF {
+    need = 1
+  } else if c >= 0xE0 and c <= 0xEF {
+    need = 2
+    low = if c == 0xE0 { 0xA0 } else { 0x80 }
+    high = if c == 0xED { 0x9F } else { 0xBF }
+  } else if c >= 0xF0 and c <= 0xF4 {
+    need = 3
+    low = if c == 0xF0 { 0x90 } else { 0x80 }
+    high = if c == 0xF4 { 0x8F } else { 0xBF }
+  } else {
+    return 0
+  }
+  if i + need >= n {
+    return 0
+  }
+  let c1 = data.byte(i + 1)
+  if c1 < low or c1 > high {
+    return 0
+  }
+  for k in 2..need + 1 {
+    if not is_cont(data.byte(i + k)) {
+      return 0
+    }
+  }
+  need + 1
+}
+
+// Past spaces, tabs and line breaks: the only whitespace JSON has.
+private fn skip_space(cx: Ctx, from: Int) -> Int {
+  var i = from
+  while i < cx.n {
+    let c = cx.s.byte(i)
+    if c != 32 and c != 10 and c != 13 and c != 9 {
+      return i
+    }
+    i += 1
+  }
+  i
+}
+
+private fn read_value(cx: Ctx, at: Int, depth: Int) -> Got! {
+  let c = cx.s.byte(at)
+  if c == 34 {
+    return read_string(cx, at)
+  }
+  if c == 123 or c == 91 {
+    if depth >= cx.o.max_depth {
+      fail(cx, at, "nesting deeper than {cx.o.max_depth} levels")?
+    }
+    if c == 123 {
+      return read_object(cx, at, depth + 1)
+    }
+    return read_array(cx, at, depth + 1)
+  }
+  if c == 45 or (c >= 48 and c <= 57) {
+    return read_number(cx, at)
+  }
+  if word_at(cx, at, "true") {
+    return Got(Bool(true), at + 4)
+  }
+  if word_at(cx, at, "false") {
+    return Got(Bool(false), at + 5)
+  }
+  if word_at(cx, at, "null") {
+    return Got(Null, at + 4)
+  }
+  fail_got(cx, at, "expected a value, found {found(cx, at)}")
+}
+
+private fn word_at(cx: Ctx, at: Int, word: String) -> Bool {
+  if at + word.len() > cx.n {
+    return false
+  }
+  for k in 0..word.len() {
+    if cx.s.byte(at + k) != word.byte(k) {
+      return false
+    }
+  }
+  true
+}
+
+private fn read_array(cx: Ctx, at: Int, depth: Int) -> Got! {
+  var items: List[Value] = []
+  var i = skip_space(cx, at + 1)
+  if i < cx.n and cx.s.byte(i) == 93 {
+    return Got(Arr(items), i + 1)
+  }
+  while true {
+    if i >= cx.n {
+      fail(cx, i, "the text ends inside the array opened at {place(cx, at)}")?
+    }
+    let got = read_value(cx, i, depth)
+    items.push(got.value)
+    if cx.o.max_items > 0 and items.len() > cx.o.max_items {
+      fail(cx, i, "the array has more than {cx.o.max_items} items")?
+    }
+    i = skip_space(cx, got.at)
+    if i >= cx.n {
+      fail(cx, i, "the text ends inside the array opened at {place(cx, at)}")?
+    }
+    let c = cx.s.byte(i)
+    if c == 93 {
+      return Got(Arr(items), i + 1)
+    }
+    if c != 44 {
+      fail(cx, i, "expected ',' or ']' after an array item, found {found(cx, i)}")?
+    }
+    i = skip_space(cx, i + 1)
+    if i < cx.n and cx.s.byte(i) == 93 {
+      fail(cx, i, "a comma before ']': JSON has no trailing commas")?
+    }
+  }
+}
+
+private fn read_object(cx: Ctx, at: Int, depth: Int) -> Got! {
+  var f = Fields()
+  var i = skip_space(cx, at + 1)
+  if i < cx.n and cx.s.byte(i) == 125 {
+    return Got(Obj(f), i + 1)
+  }
+  while true {
+    if i >= cx.n {
+      fail(cx, i, "the text ends inside the object opened at {place(cx, at)}")?
+    }
+    if cx.s.byte(i) != 34 {
+      fail(cx, i, "expected a key in double quotes, found {found(cx, i)}")?
+    }
+    let key_at = i
+    let k = read_string(cx, i)
+    let key = k.value.as_string() ?? ""
+    i = skip_space(cx, k.at)
+    if i >= cx.n or cx.s.byte(i) != 58 {
+      fail(cx, i, "expected ':' after the key \"{key}\", found {found(cx, i)}")?
+    }
+    i = skip_space(cx, i + 1)
+    if i >= cx.n {
+      fail(cx, i, "the text ends before the value of \"{key}\"")?
+    }
+    let got = read_value(cx, i, depth)
+    f = add_member(cx, f, key, got.value, key_at)
+    if cx.o.max_items > 0 and f.len() > cx.o.max_items {
+      fail(cx, key_at, "the object has more than {cx.o.max_items} members")?
+    }
+    i = skip_space(cx, got.at)
+    if i >= cx.n {
+      fail(cx, i, "the text ends inside the object opened at {place(cx, at)}")?
+    }
+    let c = cx.s.byte(i)
+    if c == 125 {
+      return Got(Obj(f), i + 1)
+    }
+    if c != 44 {
+      fail(cx, i, "expected ',' or '}' after a member, found {found(cx, i)}")?
+    }
+    i = skip_space(cx, i + 1)
+    if i < cx.n and cx.s.byte(i) == 125 {
+      fail(cx, i, "a comma before '}': JSON has no trailing commas")?
+    }
+  }
+}
+
+// A member added to an object being read, by the duplicate-key policy.
+private fn add_member(cx: Ctx, f: Fields, key: String, v: Value, at: Int) -> Fields! {
+  let i = f.find(key)
+  if i < 0 {
+    var g = f
+    g.names.push(key)
+    g.vals.push(v)
+    if g.index.len() > 0 {
+      g.index[key] = g.names.len() - 1
+    } else if g.names.len() >= INDEX_AT {
+      g.index = index_of(g.names)
+    }
+    return g
+  }
+  if cx.o.duplicates == "error" {
+    fail(cx, at, "the key \"{key}\" appears twice in one object")?
+  }
+  if cx.o.duplicates == "first" {
+    return f
+  }
+  var g = f
+  g.vals[i] = v
+  g
+}
+
+private fn read_number(cx: Ctx, at: Int) -> Got! {
+  let end = number_end(cx.s, at)
+  if end < 0 {
+    fail(cx, -end - 1, number_problem(cx, at, -end - 1))?
+  }
+  Got(Number(cx.s.slice(at, end)), end)
+}
+
+/*
+  Where a JSON number starting at `at` ends; when it's malformed, -1 - the
+  offset of the first wrong byte. The grammar: -?(0|[1-9][0-9]*)(.[0-9]+)?([eE][+-]?[0-9]+)?
+*/
+private fn number_end(s: String, at: Int) -> Int {
+  let n = s.len()
+  var i = at
+  if i < n and s.byte(i) == 45 {
+    i += 1
+  }
+  if i >= n {
+    return -1 - i
+  }
+  let first = s.byte(i)
+  if first == 48 {
+    i += 1
+    if i < n and is_digit(s.byte(i)) {
+      return -1 - i
+    }
+  } else if first >= 49 and first <= 57 {
+    while i < n and is_digit(s.byte(i)) {
+      i += 1
+    }
+  } else {
+    return -1 - i
+  }
+  if i < n and s.byte(i) == 46 {
+    i += 1
+    if i >= n or not is_digit(s.byte(i)) {
+      return -1 - i
+    }
+    while i < n and is_digit(s.byte(i)) {
+      i += 1
+    }
+  }
+  if i < n and (s.byte(i) == 101 or s.byte(i) == 69) {
+    i += 1
+    if i < n and (s.byte(i) == 43 or s.byte(i) == 45) {
+      i += 1
+    }
+    if i >= n or not is_digit(s.byte(i)) {
+      return -1 - i
+    }
+    while i < n and is_digit(s.byte(i)) {
+      i += 1
+    }
+  }
+  i
+}
+
+// What's wrong with a number, for the message.
+private fn number_problem(cx: Ctx, at: Int, bad: Int) -> String {
+  if bad > at and cx.s.byte(bad - 1) == 48 and bad < cx.n and is_digit(cx.s.byte(bad)) {
+    return "a number can't have a leading zero"
+  }
+  if bad > at and cx.s.byte(bad - 1) == 46 {
+    return "a number needs digits after its '.', found {found(cx, bad)}"
+  }
+  if bad > at and (cx.s.byte(bad - 1) == 101 or cx.s.byte(bad - 1) == 69 or cx.s.byte(bad - 1) == 43 or cx.s.byte(bad - 1) == 45) {
+    return "a number needs digits here, found {found(cx, bad)}"
+  }
+  "a number needs a digit here, found {found(cx, bad)}"
+}
+
+private fn is_digit(c: Int) -> Bool {
+  c >= 48 and c <= 57
+}
+
+// A string from its opening quote: escapes read, UTF-8 checked.
+private fn read_string(cx: Ctx, at: Int) -> Got! {
+  let s = cx.s
+  let n = cx.n
+  var i = at + 1
+  var from = i
+  var parts: List[String] = []
+  while i < n {
+    let c = s.byte(i)
+    if c == 34 {
+      var text = s.slice(from, i)
+      if parts.len() > 0 {
+        parts.push(text)
+        text = parts.join("")
+      }
+      if cx.o.max_string > 0 and text.len() > cx.o.max_string {
+        fail(cx, at, "a string of {text.len()} bytes, more than the limit of {cx.o.max_string}")?
+      }
+      return Got(Str(text), i + 1)
+    }
+    if c >= 32 and c < 128 and c != 92 {
+      i += 1
+      continue
+    }
+    if c < 32 {
+      fail(cx, i, "{control_name(c)} must be escaped inside a string")?
+    }
+    if c == 92 {
+      parts.push(s.slice(from, i))
+      let e = read_escape(cx, i)
+      parts.push(e.value.as_string() ?? "")
+      i = e.at
+      from = i
+      continue
+    }
+    let size = utf8_size(s, i, n)
+    if size > 0 {
+      i += size
+      continue
+    }
+    if cx.o.invalid_utf8 != "replace" {
+      fail(cx, i, "byte 0x{hex2(c)} isn't UTF-8: JSON text must be UTF-8")?
+    }
+    parts.push(s.slice(from, i))
+    parts.push(REPLACEMENT)
+    i += 1
+    from = i
+  }
+  fail_got(cx, at, "the string that starts here never ends: a '\"' is missing")
+}
+
+let REPLACEMENT = "�"
+
+// One escape after a backslash: the text it stands for, and where reading goes on.
+private fn read_escape(cx: Ctx, at: Int) -> Got! {
+  if at + 1 >= cx.n {
+    fail(cx, at, "the text ends inside an escape")?
+  }
+  let e = cx.s.byte(at + 1)
+  let plain = match e {
+    34 -> "\""
+    92 -> "\\"
+    47 -> "/"
+    98 -> String.from_bytes([8]) ?? ""
+    102 -> String.from_bytes([12]) ?? ""
+    110 -> "\n"
+    114 -> "\r"
+    116 -> "\t"
+    _ -> ""
+  }
+  if plain != "" {
+    return Got(Str(plain), at + 2)
+  }
+  if e != 117 {
+    fail(cx, at, "\\{printable(e)} isn't a JSON escape: the escapes are \\\" \\\\ \\/ \\b \\f \\n \\r \\t \\uXXXX")?
+  }
+  let cp = hex4(cx.s, at + 2, cx.n)
+  if cp < 0 {
+    fail(cx, at, "\\u needs four hex digits")?
+  }
+  if cp >= 0xD800 and cp < 0xDC00 {
+    if at + 11 < cx.n and cx.s.byte(at + 6) == 92 and cx.s.byte(at + 7) == 117 {
+      let low = hex4(cx.s, at + 8, cx.n)
+      if low >= 0xDC00 and low < 0xE000 {
+        let full = 0x10000 + ((cp - 0xD800) << 10) + (low - 0xDC00)
+        return Got(Str(utf8_text(full)), at + 12)
+      }
+    }
+    return lone(cx, at, cp)
+  }
+  if cp >= 0xDC00 and cp < 0xE000 {
+    return lone(cx, at, cp)
+  }
+  Got(Str(utf8_text(cp)), at + 6)
+}
+
+// A surrogate without its pair, by the policy.
+private fn lone(cx: Ctx, at: Int, cp: Int) -> Got! {
+  if cx.o.lone_surrogates == "error" {
+    fail(cx, at, "\\u{hex4_text(cp)} is half of a surrogate pair, and its other half is missing")?
+  }
+  Got(Str(REPLACEMENT), at + 6)
+}
+
+// Four hex digits as a number; -1 when they aren't.
+private fn hex4(s: String, at: Int, n: Int) -> Int {
+  if at + 4 > n {
+    return -1
+  }
+  var v = 0
+  for k in 0..4 {
+    let d = hex_digit(s.byte(at + k))
+    if d < 0 {
+      return -1
+    }
+    v = v * 16 + d
+  }
+  v
+}
+
+private fn hex_digit(c: Int) -> Int {
+  if c >= 48 and c <= 57 {
+    return c - 48
+  }
+  if c >= 97 and c <= 102 {
+    return c - 87
+  }
+  if c >= 65 and c <= 70 {
+    return c - 55
+  }
+  -1
+}
+
+/*
+  How many bytes the UTF-8 character at `i` takes, or 0 when the bytes
+  aren't UTF-8 (overlong forms, surrogates and values past U+10FFFF
+  included, as RFC 3629 says).
+*/
+private fn utf8_size(s: String, i: Int, n: Int) -> Int {
+  let c = s.byte(i)
+  if c >= 0xC2 and c <= 0xDF {
+    return if i + 1 < n and is_cont(s.byte(i + 1)) { 2 } else { 0 }
+  }
+  if c >= 0xE0 and c <= 0xEF {
+    if i + 2 >= n or not is_cont(s.byte(i + 1)) or not is_cont(s.byte(i + 2)) {
+      return 0
+    }
+    let c1 = s.byte(i + 1)
+    if c == 0xE0 and c1 < 0xA0 or c == 0xED and c1 >= 0xA0 {
+      return 0
+    }
+    return 3
+  }
+  if c >= 0xF0 and c <= 0xF4 {
+    if i + 3 >= n or not is_cont(s.byte(i + 1)) or not is_cont(s.byte(i + 2)) or not is_cont(s.byte(i + 3)) {
+      return 0
+    }
+    let c1 = s.byte(i + 1)
+    if c == 0xF0 and c1 < 0x90 or c == 0xF4 and c1 >= 0x90 {
+      return 0
+    }
+    return 4
+  }
+  0
+}
+
+private fn is_cont(c: Int) -> Bool {
+  c >= 0x80 and c <= 0xBF
+}
+
+// A code point as UTF-8 text.
+private fn utf8_text(cp: Int) -> String {
+  let bytes = if cp < 0x80 {
+    [cp]
+  } else if cp < 0x800 {
+    [0xC0 | (cp >> 6), 0x80 | (cp & 0x3F)]
+  } else if cp < 0x10000 {
+    [0xE0 | (cp >> 12), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F)]
+  } else {
+    [0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3F), 0x80 | ((cp >> 6) & 0x3F), 0x80 | (cp & 0x3F)]
+  }
+  String.from_bytes(bytes) ?? REPLACEMENT
+}
+
+// ---------------------------------------------------------------- failures
+
+// Invalid, saying where: "line 3, column 7: ...".
+private fn fail(cx: Ctx, at: Int, message: String) -> ! {
+  let line = line_of(cx.s, at)
+  let column = column_of(cx.s, at)
+  return Invalid("line {line}, column {column}: {message}", {"line": "{line}", "column": "{column}", "offset": "{at}"})
+}
+
+// The same, where a value was expected.
+private fn fail_got(cx: Ctx, at: Int, message: String) -> Got! {
+  let line = line_of(cx.s, at)
+  let column = column_of(cx.s, at)
+  return Invalid("line {line}, column {column}: {message}", {"line": "{line}", "column": "{column}", "offset": "{at}"})
+}
+
+private fn place(cx: Ctx, at: Int) -> String {
+  "line {line_of(cx.s, at)}, column {column_of(cx.s, at)}"
+}
+
+private fn line_of(s: String, at: Int) -> Int {
+  var line = 1
+  for i in 0..smaller(at, s.len()) {
+    if s.byte(i) == 10 {
+      line += 1
+    }
+  }
+  line
+}
+
+// The column in characters: UTF-8 continuation bytes don't count.
+private fn column_of(s: String, at: Int) -> Int {
+  var column = 1
+  for i in 0..smaller(at, s.len()) {
+    let c = s.byte(i)
+    if c == 10 {
+      column = 1
+    } else if c < 0x80 or c >= 0xC0 {
+      column += 1
+    }
+  }
+  column
+}
+
+// What the reader found at `at`, for a message.
+private fn found(cx: Ctx, at: Int) -> String {
+  if at >= cx.n {
+    return "the end of the text"
+  }
+  let c = cx.s.byte(at)
+  if c < 32 {
+    return control_name(c)
+  }
+  if c >= 128 {
+    return "byte 0x{hex2(c)}"
+  }
+  "'{printable(c)}'"
+}
+
+private fn printable(c: Int) -> String {
+  if c < 32 or c >= 127 {
+    return "byte 0x{hex2(c)}"
+  }
+  String.from_bytes([c]) ?? ""
+}
+
+private fn control_name(c: Int) -> String {
+  match c {
+    9 -> "a tab"
+    10 -> "a line break"
+    13 -> "a carriage return"
+    _ -> "control character U+00{hex2(c)}"
+  }
+}
+
+private fn hex2(c: Int) -> String {
+  let digits = "0123456789ABCDEF"
+  digits.slice(c >> 4, (c >> 4) + 1) + digits.slice(c & 15, (c & 15) + 1)
+}
+
+private fn hex4_text(cp: Int) -> String {
+  hex2(cp >> 8) + hex2(cp & 255)
+}
+
+// ================================================================ numbers
+
+/*
+  A number in a form that compares exactly: `digits` without leading or
+  trailing zeros, times 10 to the `exp`. Zero has no digits. 1, 1.0,
+  10e-1 and 0.1e1 all come out as digits "1", exp 0.
+*/
+type Canon {
+  neg: Bool
+  digits: String
+  exp: Int
+}
+
+// Exponents past this are clamped: no JSON number that big or small
+// compares differently from its neighbours.
+let EXP_LIMIT = 1000000000000000
+
+private fn canon(t: String) -> Canon {
+  let n = t.len()
+  var i = 0
+  let neg = n > 0 and t.byte(0) == 45
+  if neg {
+    i = 1
+  }
+  var parts: List[String] = []
+  let int_start = i
+  while i < n and is_digit(t.byte(i)) {
+    i += 1
+  }
+  parts.push(t.slice(int_start, i))
+  var frac = 0
+  if i < n and t.byte(i) == 46 {
+    i += 1
+    let frac_start = i
+    while i < n and is_digit(t.byte(i)) {
+      i += 1
+    }
+    frac = i - frac_start
+    parts.push(t.slice(frac_start, i))
+  }
+  var e = 0
+  if i < n and (t.byte(i) == 101 or t.byte(i) == 69) {
+    i += 1
+    var eneg = false
+    if i < n and (t.byte(i) == 43 or t.byte(i) == 45) {
+      eneg = t.byte(i) == 45
+      i += 1
+    }
+    while i < n and is_digit(t.byte(i)) {
+      if e < EXP_LIMIT {
+        e = e * 10 + t.byte(i) - 48
+      }
+      i += 1
+    }
+    if eneg {
+      e = -e
+    }
+  }
+  let all = parts.join("")
+  var first = 0
+  while first < all.len() and all.byte(first) == 48 {
+    first += 1
+  }
+  var last = all.len()
+  while last > first and all.byte(last - 1) == 48 {
+    last -= 1
+  }
+  if first == last {
+    return Canon(false, "", 0)
+  }
+  Canon(neg, all.slice(first, last), e - frac + (all.len() - last))
+}
+
+/*
+  Compares two JSON numbers exactly, whatever their size or form: -1
+  when `a` is smaller, 0 when they're equal, 1 when `a` is larger.
+  compare_numbers("1.0", "1") is 0; "1e400" is larger than "1e399".
+*/
+fn compare_numbers(a: String, b: String) -> Int {
+  let x = canon(a)
+  let y = canon(b)
+  let sx = sign_of(x)
+  let sy = sign_of(y)
+  if sx != sy {
+    return if sx < sy { -1 } else { 1 }
+  }
+  if sx == 0 {
+    return 0
+  }
+  let m = magnitude(x, y)
+  if x.neg {
+    return -m
+  }
+  m
+}
+
+private fn sign_of(c: Canon) -> Int {
+  if c.digits == "" {
+    return 0
+  }
+  if c.neg {
+    return -1
+  }
+  1
+}
+
+// Compares two non-zero numbers without their signs.
+private fn magnitude(x: Canon, y: Canon) -> Int {
+  let px = x.digits.len() + x.exp
+  let py = y.digits.len() + y.exp
+  if px != py {
+    return if px < py { -1 } else { 1 }
+  }
+  let n = smaller(x.digits.len(), y.digits.len())
+  for i in 0..n {
+    let a = x.digits.byte(i)
+    let b = y.digits.byte(i)
+    if a != b {
+      return if a < b { -1 } else { 1 }
+    }
+  }
+  if x.digits.len() == y.digits.len() {
+    return 0
+  }
+  if x.digits.len() < y.digits.len() {
+    return -1
+  }
+  1
+}
+
+// The parts of a number: whether it's negative, its significant digits
+// and the power of ten they're multiplied by ("12.50" is 125 × 10^-1).
+// For exact arithmetic on numbers of any size (JSON Schema's multipleOf).
+type Parts {
+  negative: Bool
+  digits: String
+  exponent: Int
+}
+
+fn number_parts(text: String) -> Parts {
+  let c = canon(text)
+  Parts(c.neg, c.digits, c.exp)
+}
+
+// A whole number that fits in an Int, or none.
+private fn int_of(t: String) -> Int? {
+  let c = canon(t)
+  if c.digits == "" {
+    return 0
+  }
+  if c.exp < 0 or c.digits.len() + c.exp > 19 {
+    return none
+  }
+  var zeros: List[String] = [c.digits]
+  for _ in 0..c.exp {
+    zeros.push("0")
+  }
+  let all = zeros.join("")
+  if all.len() == 19 {
+    let limit = if c.neg { "9223372036854775808" } else { "9223372036854775807" }
+    if compare_numbers(all, limit) > 0 {
+      return none
+    }
+  }
+  var v = 0
+  for i in 0..all.len() {
+    v = v * 10 - (all.byte(i) - 48)
+  }
+  if c.neg {
+    return v
+  }
+  -v
+}
+
+private fn float_of(t: String) -> Float? {
+  let c = canon(t)
+  if c.digits == "" {
+    return 0.0
+  }
+  if c.digits.len() + c.exp < -330 {
+    return if c.neg { -0.0 } else { 0.0 }
+  }
+  if c.digits.len() + c.exp > 310 {
+    return none
+  }
+  t.to_float()
+}
+
+// ================================================================ writing: encode
+
+/*
+  How `encode_with` writes. The defaults give compact text, keys in
+  their order, and only the escapes JSON needs.
+*/
+type EncodeOptions {
+  // Indentation for each level ("  ", "\t"); "" writes everything on one line.
+  indent: String = ""
+
+  // Between lines when `indent` isn't "".
+  newline: String = "\n"
+
+  // Keys in byte order instead of their own order (for stable output).
+  sort_keys: Bool = false
+
+  // < > & and U+2028/U+2029 as \u escapes, so the text can sit inside
+  // HTML <script> tags (Go's default).
+  escape_html: Bool = false
+
+  // Every character past ASCII as a \u escape.
+  ascii: Bool = false
+
+  // '/' as "\/" (for old parsers that look for "</").
+  escape_slash: Bool = false
+}
+
+// The value as JSON text, written as `o` says.
+fn encode_with(v: Value, o: EncodeOptions) -> String {
+  write(v, o, 0)
+}
+
+// Compact JSON text: the same as v.encode().
+fn encode(v: Value) -> String {
+  encode_with(v, EncodeOptions())
+}
+
+// Indented JSON text: the same as v.pretty().
+fn pretty(v: Value) -> String {
+  encode_with(v, EncodeOptions(indent: "  "))
+}
+
+/*
+  One value as text. Each array or object joins its items' texts once:
+  a list kept across the calls would be copied at every push.
+*/
+private fn write(v: Value, o: EncodeOptions, depth: Int) -> String {
+  match v {
+    Null -> "null"
+    Bool(b) -> if b { "true" } else { "false" }
+    Number(t) -> t
+    Str(s) -> quote(s, o)
+    Arr(items) -> write_array(items, o, depth)
+    Obj(f) -> write_object(f, o, depth)
+  }
+}
+
+private fn write_array(items: List[Value], o: EncodeOptions, depth: Int) -> String {
+  if items.len() == 0 {
+    return "[]"
+  }
+  var parts: List[String] = ["["]
+  let inner = line_break(o, depth + 1)
+  for i in 0..items.len() {
+    if i > 0 {
+      parts.push(",")
+    }
+    parts.push(inner)
+    parts.push(write(items[i], o, depth + 1))
+  }
+  parts.push(line_break(o, depth))
+  parts.push("]")
+  parts.join("")
+}
+
+private fn write_object(f: Fields, o: EncodeOptions, depth: Int) -> String {
+  if f.len() == 0 {
+    return "\{\}"
+  }
+  let order = if o.sort_keys { sorted_order(f.names) } else { counting(f.len()) }
+  let colon = if o.indent == "" { ":" } else { ": " }
+  let inner = line_break(o, depth + 1)
+  var parts: List[String] = ["\{"]
+  for i in 0..order.len() {
+    if i > 0 {
+      parts.push(",")
+    }
+    let k = order[i]
+    parts.push(inner)
+    parts.push(quote(f.names[k], o))
+    parts.push(colon)
+    parts.push(write(f.vals[k], o, depth + 1))
+  }
+  parts.push(line_break(o, depth))
+  parts.push("\}")
+  parts.join("")
+}
+
+// A new line and the indentation, when indenting; "" otherwise.
+private fn line_break(o: EncodeOptions, depth: Int) -> String {
+  if o.indent == "" {
+    return ""
+  }
+  var parts: List[String] = [o.newline]
+  for _ in 0..depth {
+    parts.push(o.indent)
+  }
+  parts.join("")
+}
+
+private fn counting(n: Int) -> List[Int] {
+  var out: List[Int] = []
+  for i in 0..n {
+    out.push(i)
+  }
+  out
+}
+
+// The positions of `names` in byte order (a merge sort: stable, n log n).
+private fn sorted_order(names: List[String]) -> List[Int] {
+  var order = counting(names.len())
+  var width = 1
+  while width < order.len() {
+    var next: List[Int] = []
+    var lo = 0
+    while lo < order.len() {
+      let mid = smaller(lo + width, order.len())
+      let hi = smaller(lo + 2 * width, order.len())
+      var a = lo
+      var b = mid
+      while a < mid or b < hi {
+        if b >= hi or a < mid and not before(names[order[b]], names[order[a]]) {
+          next.push(order[a])
+          a += 1
+        } else {
+          next.push(order[b])
+          b += 1
+        }
+      }
+      lo = hi
+    }
+    order = next
+    width = width * 2
+  }
+  order
+}
+
+// Whether `a` comes before `b`, byte by byte.
+fn before(a: String, b: String) -> Bool {
+  let n = smaller(a.len(), b.len())
+  for i in 0..n {
+    let x = a.byte(i)
+    let y = b.byte(i)
+    if x != y {
+      return x < y
+    }
+  }
+  a.len() < b.len()
+}
+
+// A string in double quotes, escaped as JSON needs and `o` asks.
+fn quote(s: String, o: EncodeOptions) -> String {
+  let n = s.len()
+  var clean = true
+  for i in 0..n {
+    if needs_escape(s.byte(i), o) {
+      clean = false
+      break
+    }
+  }
+  if clean {
+    return "\"" + s + "\""
+  }
+  var parts: List[String] = ["\""]
+  var from = 0
+  var i = 0
+  while i < n {
+    let c = s.byte(i)
+    if not needs_escape(c, o) {
+      i += 1
+      continue
+    }
+    if c >= 0x80 {
+      let size = utf8_size(s, i, n)
+      let cp = if size == 0 { 0xFFFD } else { code_point(s, i, size) }
+      let step = if size == 0 { 1 } else { size }
+      if o.ascii or o.escape_html and (cp == 0x2028 or cp == 0x2029) or size == 0 {
+        parts.push(s.slice(from, i))
+        parts.push(u_escape(cp))
+        from = i + step
+      }
+      i += step
+      continue
+    }
+    parts.push(s.slice(from, i))
+    parts.push(escape_of(c))
+    i += 1
+    from = i
+  }
+  parts.push(s.slice(from, n))
+  parts.push("\"")
+  parts.join("")
+}
+
+// Whether the byte may need an escape (bytes past ASCII are looked at
+// more closely: only some need one).
+private fn needs_escape(c: Int, o: EncodeOptions) -> Bool {
+  if c < 32 or c == 34 or c == 92 {
+    return true
+  }
+  if c >= 0x80 {
+    return o.ascii or o.escape_html and c == 0xE2
+  }
+  if o.escape_html and (c == 60 or c == 62 or c == 38) {
+    return true
+  }
+  o.escape_slash and c == 47
+}
+
+private fn escape_of(c: Int) -> String {
+  match c {
+    34 -> "\\\""
+    92 -> "\\\\"
+    47 -> "\\/"
+    10 -> "\\n"
+    13 -> "\\r"
+    9 -> "\\t"
+    8 -> "\\b"
+    12 -> "\\f"
+    _ -> u_escape(c)
+  }
+}
+
+// \uXXXX, in lowercase hex; a surrogate pair past U+FFFF.
+private fn u_escape(cp: Int) -> String {
+  if cp >= 0x10000 {
+    let v = cp - 0x10000
+    return u_escape(0xD800 + (v >> 10)) + u_escape(0xDC00 + (v & 0x3FF))
+  }
+  "\\u" + hex4_text(cp).lower()
+}
+
+private fn code_point(s: String, i: Int, size: Int) -> Int {
+  let c = s.byte(i)
+  var cp = if size == 2 { c & 0x1F } else if size == 3 { c & 0x0F } else { c & 0x07 }
+  for k in 1..size {
+    cp = (cp << 6) | (s.byte(i + k) & 0x3F)
+  }
+  cp
+}
+
+// ================================================================ paths
+
+/*
+  A JSON Pointer's reference tokens, unescaped (~1 is '/', ~0 is '~'):
+  "/a~1b/0" gives ["a/b", "0"], "" gives []. none when it isn't a pointer.
+*/
+fn pointer_parts(ptr: String) -> List[String]? {
+  var out: List[String] = []
+  if ptr == "" {
+    return out
+  }
+  if not ptr.starts_with("/") {
+    return none
+  }
+  let pieces = ptr.slice(1, ptr.len()).split("/")
+  for p in pieces {
+    match unescape_token(p) {
+      some(t) -> out.push(t)
+      none -> return none
+    }
+  }
+  out
+}
+
+private fn unescape_token(p: String) -> String? {
+  if not p.contains("~") {
+    return p
+  }
+  for i in 0..p.len() {
+    if p.byte(i) == 126 and (i + 1 >= p.len() or p.byte(i + 1) != 48 and p.byte(i + 1) != 49) {
+      return none
+    }
+  }
+  p.replace("~1", "/").replace("~0", "~")
+}
+
+// A key as a pointer token: '~' as ~0 and '/' as ~1.
+fn escape_pointer(key: String) -> String {
+  key.replace("~", "~0").replace("/", "~1")
+}
+
+// A pointer from tokens: ["a/b", "0"] gives "/a~1b/0".
+fn pointer_of(tokens: List[String]) -> String {
+  var parts: List[String] = []
+  for t in tokens {
+    parts.push("/")
+    parts.push(escape_pointer(t))
+  }
+  parts.join("")
+}
+
+private fn walk_pointer(v: Value, steps: List[String]) -> Value? {
+  var here = v
+  for step in steps {
+    match pointer_step(here, step) {
+      some(next) -> here = next
+      none -> return none
+    }
+  }
+  here
+}
+
+// One pointer token: a key in an object, an index in an array (digits
+// with no leading zero).
+private fn pointer_step(v: Value, step: String) -> Value? {
+  match v {
+    Obj(f) -> f.get(step)
+    Arr(items) -> {
+      let i = array_index(step)
+      if i < 0 or i >= items.len() {
+        return none
+      }
+      items[i]
+    }
+    _ -> none
+  }
+}
+
+// A pointer's array index, or -1 when the token isn't one.
+private fn array_index(step: String) -> Int {
+  if step == "" or step.len() > 18 or step.len() > 1 and step.byte(0) == 48 {
+    return -1
+  }
+  for i in 0..step.len() {
+    if not is_digit(step.byte(i)) {
+      return -1
+    }
+  }
+  step.to_int() ?? -1
+}
+
+private fn set_steps(v: Value, steps: List[String], k: Int, new: Value) -> Value! {
+  if k == steps.len() {
+    return new
+  }
+  let step = steps[k]
+  let last = k == steps.len() - 1
+  match v {
+    Obj(f) -> {
+      if last {
+        return Obj(f.set(step, new))
+      }
+      match f.get(step) {
+        some(child) -> Obj(f.set(step, set_steps(child, steps, k + 1, new)))
+        none -> NotFound("nothing at \"{pointer_of(prefix(steps, k + 1))}\"")
+      }
+    }
+    Arr(items) -> {
+      var list = items
+      if last and step == "-" {
+        list.push(new)
+        return Arr(list)
+      }
+      let i = array_index(step)
+      if i < 0 or i >= items.len() {
+        return NotFound("nothing at \"{pointer_of(prefix(steps, k + 1))}\"")
+      }
+      list[i] = set_steps(items[i], steps, k + 1, new)
+      Arr(list)
+    }
+    _ -> NotFound("nothing at \"{pointer_of(prefix(steps, k + 1))}\": \"{pointer_of(prefix(steps, k))}\" isn't an object or an array")
+  }
+}
+
+private fn prefix(steps: List[String], n: Int) -> List[String] {
+  var out: List[String] = []
+  for i in 0..n {
+    out.push(steps[i])
+  }
+  out
+}
+
+// One step of a dotted path.
+enum Step {
+  Key(name: String)
+  Index(i: Int)
+}
+
+/*
+  A dotted path's steps: `a.b[0]`, `a.0`, `["a.b"]`, `a[-1]`, with an
+  optional leading `$`. none when it's malformed.
+*/
+private fn path_steps(p: String) -> List[Step]? {
+  var out: List[Step] = []
+  let n = p.len()
+  var i = 0
+  if n > 0 and p.byte(0) == 36 {
+    i = 1
+  }
+  var expect_key = i == 0
+  while i < n {
+    let c = p.byte(i)
+    if c == 46 {
+      i += 1
+      expect_key = true
+      continue
+    }
+    if c == 91 {
+      let close = find_from(p, 93, i + 1)
+      if close < 0 {
+        return none
+      }
+      let inside = p.slice(i + 1, close).trim()
+      if inside.len() >= 2 and (inside.byte(0) == 34 or inside.byte(0) == 39) and inside.byte(inside.len() - 1) == inside.byte(0) {
+        out.push(Key(inside.slice(1, inside.len() - 1)))
+      } else {
+        match inside.to_int() {
+          some(k) -> out.push(Index(k))
+          none -> return none
+        }
+      }
+      i = close + 1
+      expect_key = false
+      continue
+    }
+    if not expect_key {
+      return none
+    }
+    var j = i
+    while j < n and p.byte(j) != 46 and p.byte(j) != 91 {
+      j += 1
+    }
+    out.push(Key(p.slice(i, j)))
+    i = j
+    expect_key = false
+  }
+  out
+}
+
+private fn find_from(s: String, c: Int, from: Int) -> Int {
+  for i in from..s.len() {
+    if s.byte(i) == c {
+      return i
+    }
+  }
+  -1
+}
+
+private fn walk_path(v: Value, steps: List[Step]) -> Value? {
+  var here = v
+  for s in steps {
+    let next = match s {
+      Key(k) -> match here {
+        Arr(_) -> match k.to_int() {
+          some(n) -> here.at(n)
+          none -> none
+        }
+        _ -> here.get(k)
+      }
+      Index(n) -> here.at(n)
+    }
+    match next {
+      some(x) -> here = x
+      none -> return none
+    }
+  }
+  here
+}
+
+// ================================================================ equality
+
+// Equal as JSON Schema defines it: numbers by value (1 == 1.0), arrays
+// item by item, objects with the same keys and equal values in any order.
+fn equal(a: Value, b: Value) -> Bool {
+  match a {
+    Null -> b.is_null()
+    Bool(x) -> match b {
+      Bool(y) -> x == y
+      _ -> false
+    }
+    Number(x) -> match b {
+      Number(y) -> x == y or compare_numbers(x, y) == 0
+      _ -> false
+    }
+    Str(x) -> match b {
+      Str(y) -> x == y
+      _ -> false
+    }
+    Arr(xs) -> match b {
+      Arr(ys) -> equal_lists(xs, ys)
+      _ -> false
+    }
+    Obj(fx) -> match b {
+      Obj(fy) -> equal_fields(fx, fy)
+      _ -> false
+    }
+  }
+}
+
+private fn equal_lists(xs: List[Value], ys: List[Value]) -> Bool {
+  if xs.len() != ys.len() {
+    return false
+  }
+  for i in 0..xs.len() {
+    if not equal(xs[i], ys[i]) {
+      return false
+    }
+  }
+  true
+}
+
+private fn equal_fields(x: Fields, y: Fields) -> Bool {
+  if x.len() != y.len() {
+    return false
+  }
+  for i in 0..x.len() {
+    match y.get(x.names[i]) {
+      some(other) -> if not equal(x.vals[i], other) {
+        return false
+      }
+      none -> return false
+    }
+  }
+  true
+}
+
+// ================================================================ small helpers
+
+private fn smaller(a: Int, b: Int) -> Int {
+  if a < b {
+    return a
+  }
+  b
+}

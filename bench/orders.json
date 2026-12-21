@@ -1,0 +1,11174 @@
+{
+ "orders": [
+  {
+   "id": 10000,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T10:05:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 299
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 624
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 769
+    }
+   ],
+   "subtotal": 2589,
+   "gst": 1.29,
+   "qst": 2.58
+  },
+  {
+   "id": 10001,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-04T16:19:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 829
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 895
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 840
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 300
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 820
+    }
+   ],
+   "subtotal": 5479,
+   "gst": 2.74,
+   "qst": 5.47
+  },
+  {
+   "id": 10002,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-10T10:50:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 355
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 631
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 827
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 758
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 571
+    }
+   ],
+   "subtotal": 6599,
+   "gst": 3.3,
+   "qst": 6.58
+  },
+  {
+   "id": 10003,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-10T16:04:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 333
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 787
+    }
+   ],
+   "subtotal": 3027,
+   "gst": 1.51,
+   "qst": 3.02
+  },
+  {
+   "id": 10004,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-02T17:04:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 418
+    }
+   ],
+   "subtotal": 1672,
+   "gst": 0.84,
+   "qst": 1.67
+  },
+  {
+   "id": 10005,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-15T11:45:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 598
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 858
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 320
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 735
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 312
+    }
+   ],
+   "subtotal": 8165,
+   "gst": 4.08,
+   "qst": 8.14
+  },
+  {
+   "id": 10006,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T08:10:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 273
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 422
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 755
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 544
+    }
+   ],
+   "subtotal": 3928,
+   "gst": 1.96,
+   "qst": 3.92
+  },
+  {
+   "id": 10007,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T16:11:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 390
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 675
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 486
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 430
+    }
+   ],
+   "subtotal": 5569,
+   "gst": 2.78,
+   "qst": 5.56
+  },
+  {
+   "id": 10008,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-18T13:25:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 399
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 874
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 378
+    }
+   ],
+   "subtotal": 4155,
+   "gst": 2.08,
+   "qst": 4.14
+  },
+  {
+   "id": 10009,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-19T09:34:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 743
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 313
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 463
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 362
+    }
+   ],
+   "subtotal": 3182,
+   "gst": 1.59,
+   "qst": 3.17
+  },
+  {
+   "id": 10010,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-09T12:38:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 322
+    }
+   ],
+   "subtotal": 322,
+   "gst": 0.16,
+   "qst": 0.32
+  },
+  {
+   "id": 10011,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-09T14:53:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 368
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 741
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 337
+    }
+   ],
+   "subtotal": 4343,
+   "gst": 2.17,
+   "qst": 4.33
+  },
+  {
+   "id": 10012,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T18:54:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 460
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 400
+    }
+   ],
+   "subtotal": 1660,
+   "gst": 0.83,
+   "qst": 1.66
+  },
+  {
+   "id": 10013,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-08T10:33:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 421
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 795
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 478
+    }
+   ],
+   "subtotal": 4287,
+   "gst": 2.14,
+   "qst": 4.28
+  },
+  {
+   "id": 10014,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T12:13:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 278
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 515
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 707
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 623
+    }
+   ],
+   "subtotal": 6328,
+   "gst": 3.16,
+   "qst": 6.31
+  },
+  {
+   "id": 10015,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T18:25:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 740
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 336
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 647
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 739
+    }
+   ],
+   "subtotal": 3873,
+   "gst": 1.94,
+   "qst": 3.86
+  },
+  {
+   "id": 10016,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-01T18:41:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 412
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 278
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 399
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 608
+    }
+   ],
+   "subtotal": 4996,
+   "gst": 2.5,
+   "qst": 4.98
+  },
+  {
+   "id": 10017,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-09T10:18:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 694
+    }
+   ],
+   "subtotal": 1388,
+   "gst": 0.69,
+   "qst": 1.38
+  },
+  {
+   "id": 10018,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-20T07:49:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 515
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 384
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 719
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 763
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 786
+    }
+   ],
+   "subtotal": 9862,
+   "gst": 4.93,
+   "qst": 9.84
+  },
+  {
+   "id": 10019,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-18T14:50:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 734
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 819
+    }
+   ],
+   "subtotal": 2287,
+   "gst": 1.14,
+   "qst": 2.28
+  },
+  {
+   "id": 10020,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-17T14:35:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 504
+    }
+   ],
+   "subtotal": 504,
+   "gst": 0.25,
+   "qst": 0.5
+  },
+  {
+   "id": 10021,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-18T14:32:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 583
+    }
+   ],
+   "subtotal": 2332,
+   "gst": 1.17,
+   "qst": 2.33
+  },
+  {
+   "id": 10022,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T17:15:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 822
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 390
+    }
+   ],
+   "subtotal": 4026,
+   "gst": 2.01,
+   "qst": 4.02
+  },
+  {
+   "id": 10023,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-08T09:45:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 560
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 624
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 390
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 346
+    }
+   ],
+   "subtotal": 4230,
+   "gst": 2.12,
+   "qst": 4.22
+  },
+  {
+   "id": 10024,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-11T15:39:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 597
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 615
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 624
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 817
+    }
+   ],
+   "subtotal": 6693,
+   "gst": 3.35,
+   "qst": 6.68
+  },
+  {
+   "id": 10025,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-14T17:52:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 365
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 336
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 290
+    }
+   ],
+   "subtotal": 1571,
+   "gst": 0.79,
+   "qst": 1.57
+  },
+  {
+   "id": 10026,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-01T17:05:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 799
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 584
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 308
+    }
+   ],
+   "subtotal": 4858,
+   "gst": 2.43,
+   "qst": 4.85
+  },
+  {
+   "id": 10027,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-05T07:33:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 318
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 714
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 816
+    }
+   ],
+   "subtotal": 3798,
+   "gst": 1.9,
+   "qst": 3.79
+  },
+  {
+   "id": 10028,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T11:28:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 518
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 456
+    }
+   ],
+   "subtotal": 1948,
+   "gst": 0.97,
+   "qst": 1.94
+  },
+  {
+   "id": 10029,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T15:53:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 527
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 506
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 268
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 776
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 707
+    }
+   ],
+   "subtotal": 4794,
+   "gst": 2.4,
+   "qst": 4.78
+  },
+  {
+   "id": 10030,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-09T13:10:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 470
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 453
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 664
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 382
+    }
+   ],
+   "subtotal": 4479,
+   "gst": 2.24,
+   "qst": 4.47
+  },
+  {
+   "id": 10031,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-02T14:11:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 768
+    }
+   ],
+   "subtotal": 3072,
+   "gst": 1.54,
+   "qst": 3.06
+  },
+  {
+   "id": 10032,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-10T10:22:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 253
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 586
+    }
+   ],
+   "subtotal": 2770,
+   "gst": 1.38,
+   "qst": 2.76
+  },
+  {
+   "id": 10033,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-03T11:52:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 640
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 535
+    }
+   ],
+   "subtotal": 4060,
+   "gst": 2.03,
+   "qst": 4.05
+  },
+  {
+   "id": 10034,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-08T08:37:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 850
+    }
+   ],
+   "subtotal": 3400,
+   "gst": 1.7,
+   "qst": 3.39
+  },
+  {
+   "id": 10035,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-12T08:24:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 583
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 403
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 294
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 767
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 848
+    }
+   ],
+   "subtotal": 8448,
+   "gst": 4.22,
+   "qst": 8.43
+  },
+  {
+   "id": 10036,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T11:15:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 892
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 751
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 717
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 788
+    }
+   ],
+   "subtotal": 3899,
+   "gst": 1.95,
+   "qst": 3.89
+  },
+  {
+   "id": 10037,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T08:38:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 755
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 740
+    }
+   ],
+   "subtotal": 3760,
+   "gst": 1.88,
+   "qst": 3.75
+  },
+  {
+   "id": 10038,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-04T18:13:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 561
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 262
+    }
+   ],
+   "subtotal": 2207,
+   "gst": 1.1,
+   "qst": 2.2
+  },
+  {
+   "id": 10039,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-15T11:24:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 725
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 371
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 569
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 267
+    }
+   ],
+   "subtotal": 5865,
+   "gst": 2.93,
+   "qst": 5.85
+  },
+  {
+   "id": 10040,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-17T11:56:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 845
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 786
+    }
+   ],
+   "subtotal": 2417,
+   "gst": 1.21,
+   "qst": 2.41
+  },
+  {
+   "id": 10041,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-01T09:00:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 486
+    }
+   ],
+   "subtotal": 1458,
+   "gst": 0.73,
+   "qst": 1.45
+  },
+  {
+   "id": 10042,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-04T10:45:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 665
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 676
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 573
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 251
+    }
+   ],
+   "subtotal": 7057,
+   "gst": 3.53,
+   "qst": 7.04
+  },
+  {
+   "id": 10043,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-19T08:23:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 509
+    }
+   ],
+   "subtotal": 1527,
+   "gst": 0.76,
+   "qst": 1.52
+  },
+  {
+   "id": 10044,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-14T07:51:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 537
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 542
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 505
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 773
+    }
+   ],
+   "subtotal": 5181,
+   "gst": 2.59,
+   "qst": 5.17
+  },
+  {
+   "id": 10045,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-10T11:16:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 332
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 711
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 543
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 813
+    }
+   ],
+   "subtotal": 5407,
+   "gst": 2.7,
+   "qst": 5.39
+  },
+  {
+   "id": 10046,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-18T10:28:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 558
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 372
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 326
+    }
+   ],
+   "subtotal": 3256,
+   "gst": 1.63,
+   "qst": 3.25
+  },
+  {
+   "id": 10047,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-19T10:56:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 392
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 499
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 600
+    }
+   ],
+   "subtotal": 3766,
+   "gst": 1.88,
+   "qst": 3.76
+  },
+  {
+   "id": 10048,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-09T12:48:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 642
+    }
+   ],
+   "subtotal": 2568,
+   "gst": 1.28,
+   "qst": 2.56
+  },
+  {
+   "id": 10049,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T08:17:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 838
+    }
+   ],
+   "subtotal": 2514,
+   "gst": 1.26,
+   "qst": 2.51
+  },
+  {
+   "id": 10050,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-16T16:31:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 706
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 272
+    }
+   ],
+   "subtotal": 3640,
+   "gst": 1.82,
+   "qst": 3.63
+  },
+  {
+   "id": 10051,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-04T10:09:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 790
+    }
+   ],
+   "subtotal": 3160,
+   "gst": 1.58,
+   "qst": 3.15
+  },
+  {
+   "id": 10052,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-10T09:40:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 718
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 251
+    }
+   ],
+   "subtotal": 969,
+   "gst": 0.48,
+   "qst": 0.97
+  },
+  {
+   "id": 10053,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-01T15:19:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 364
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 557
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 647
+    }
+   ],
+   "subtotal": 3307,
+   "gst": 1.65,
+   "qst": 3.3
+  },
+  {
+   "id": 10054,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-14T08:16:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 498
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 810
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 671
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 306
+    }
+   ],
+   "subtotal": 4703,
+   "gst": 2.35,
+   "qst": 4.69
+  },
+  {
+   "id": 10055,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-13T10:00:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 629
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 284
+    }
+   ],
+   "subtotal": 3652,
+   "gst": 1.83,
+   "qst": 3.64
+  },
+  {
+   "id": 10056,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-04T16:31:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 460
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 569
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 726
+    }
+   ],
+   "subtotal": 3050,
+   "gst": 1.52,
+   "qst": 3.04
+  },
+  {
+   "id": 10057,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-11T18:07:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 746
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 859
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 305
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 860
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 303
+    }
+   ],
+   "subtotal": 5643,
+   "gst": 2.82,
+   "qst": 5.63
+  },
+  {
+   "id": 10058,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-15T07:19:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 445
+    }
+   ],
+   "subtotal": 1335,
+   "gst": 0.67,
+   "qst": 1.33
+  },
+  {
+   "id": 10059,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-10T13:05:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 703
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 252
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 332
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 376
+    }
+   ],
+   "subtotal": 4861,
+   "gst": 2.43,
+   "qst": 4.85
+  },
+  {
+   "id": 10060,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-11T12:47:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 450
+    }
+   ],
+   "subtotal": 1800,
+   "gst": 0.9,
+   "qst": 1.8
+  },
+  {
+   "id": 10061,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-11T12:17:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 503
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 291
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 725
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 513
+    }
+   ],
+   "subtotal": 4414,
+   "gst": 2.21,
+   "qst": 4.4
+  },
+  {
+   "id": 10062,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T18:29:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 518
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 532
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 859
+    }
+   ],
+   "subtotal": 2973,
+   "gst": 1.49,
+   "qst": 2.97
+  },
+  {
+   "id": 10063,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-20T08:32:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 755
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 437
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 404
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 585
+    }
+   ],
+   "subtotal": 7150,
+   "gst": 3.58,
+   "qst": 7.13
+  },
+  {
+   "id": 10064,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-14T08:04:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 503
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 284
+    }
+   ],
+   "subtotal": 1290,
+   "gst": 0.64,
+   "qst": 1.29
+  },
+  {
+   "id": 10065,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-08T18:34:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 463
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 760
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 427
+    }
+   ],
+   "subtotal": 5211,
+   "gst": 2.61,
+   "qst": 5.2
+  },
+  {
+   "id": 10066,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-07T14:15:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 536
+    }
+   ],
+   "subtotal": 1608,
+   "gst": 0.8,
+   "qst": 1.6
+  },
+  {
+   "id": 10067,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-17T15:14:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 407
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 584
+    }
+   ],
+   "subtotal": 1982,
+   "gst": 0.99,
+   "qst": 1.98
+  },
+  {
+   "id": 10068,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-08T14:58:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 287
+    }
+   ],
+   "subtotal": 1148,
+   "gst": 0.57,
+   "qst": 1.15
+  },
+  {
+   "id": 10069,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-20T11:49:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 488
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 444
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 326
+    }
+   ],
+   "subtotal": 2560,
+   "gst": 1.28,
+   "qst": 2.55
+  },
+  {
+   "id": 10070,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T11:02:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 472
+    }
+   ],
+   "subtotal": 1416,
+   "gst": 0.71,
+   "qst": 1.41
+  },
+  {
+   "id": 10071,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-18T09:40:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 261
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 630
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 329
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 757
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 314
+    }
+   ],
+   "subtotal": 6042,
+   "gst": 3.02,
+   "qst": 6.03
+  },
+  {
+   "id": 10072,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-12T17:12:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 657
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 669
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 677
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 830
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 676
+    }
+   ],
+   "subtotal": 10546,
+   "gst": 5.27,
+   "qst": 10.52
+  },
+  {
+   "id": 10073,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-05T17:51:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 458
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 410
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 342
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 721
+    }
+   ],
+   "subtotal": 5977,
+   "gst": 2.99,
+   "qst": 5.96
+  },
+  {
+   "id": 10074,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-07T11:08:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 766
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 606
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 783
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 361
+    }
+   ],
+   "subtotal": 5437,
+   "gst": 2.72,
+   "qst": 5.42
+  },
+  {
+   "id": 10075,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-06T17:50:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 304
+    }
+   ],
+   "subtotal": 912,
+   "gst": 0.46,
+   "qst": 0.91
+  },
+  {
+   "id": 10076,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-06T13:22:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 879
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 437
+    }
+   ],
+   "subtotal": 5264,
+   "gst": 2.63,
+   "qst": 5.25
+  },
+  {
+   "id": 10077,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-02T17:53:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 447
+    }
+   ],
+   "subtotal": 894,
+   "gst": 0.45,
+   "qst": 0.89
+  },
+  {
+   "id": 10078,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-15T09:01:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 863
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 680
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 685
+    }
+   ],
+   "subtotal": 6862,
+   "gst": 3.43,
+   "qst": 6.84
+  },
+  {
+   "id": 10079,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-15T09:51:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 726
+    }
+   ],
+   "subtotal": 2904,
+   "gst": 1.45,
+   "qst": 2.9
+  },
+  {
+   "id": 10080,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-17T08:03:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 318
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 690
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 702
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 291
+    }
+   ],
+   "subtotal": 3381,
+   "gst": 1.69,
+   "qst": 3.37
+  },
+  {
+   "id": 10081,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-15T09:16:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 276
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 448
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 544
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 317
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 412
+    }
+   ],
+   "subtotal": 5046,
+   "gst": 2.52,
+   "qst": 5.03
+  },
+  {
+   "id": 10082,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-04T15:03:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 856
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 576
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 453
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 415
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 585
+    }
+   ],
+   "subtotal": 6732,
+   "gst": 3.37,
+   "qst": 6.72
+  },
+  {
+   "id": 10083,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-15T10:11:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 508
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 630
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 627
+    }
+   ],
+   "subtotal": 5536,
+   "gst": 2.77,
+   "qst": 5.52
+  },
+  {
+   "id": 10084,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-02T09:31:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 553
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 567
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 251
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 476
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 880
+    }
+   ],
+   "subtotal": 6123,
+   "gst": 3.06,
+   "qst": 6.11
+  },
+  {
+   "id": 10085,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-18T10:26:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 272
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 830
+    }
+   ],
+   "subtotal": 1102,
+   "gst": 0.55,
+   "qst": 1.1
+  },
+  {
+   "id": 10086,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-01T07:41:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 459
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 412
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 499
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 711
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 398
+    }
+   ],
+   "subtotal": 4885,
+   "gst": 2.44,
+   "qst": 4.87
+  },
+  {
+   "id": 10087,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-20T15:42:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 866
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 504
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 295
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 665
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 413
+    }
+   ],
+   "subtotal": 7266,
+   "gst": 3.63,
+   "qst": 7.25
+  },
+  {
+   "id": 10088,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-02T18:50:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 454
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 877
+    }
+   ],
+   "subtotal": 5324,
+   "gst": 2.66,
+   "qst": 5.31
+  },
+  {
+   "id": 10089,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-09T18:03:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 634
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 332
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 429
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 517
+    }
+   ],
+   "subtotal": 4195,
+   "gst": 2.1,
+   "qst": 4.18
+  },
+  {
+   "id": 10090,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-07T09:47:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 785
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 472
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 423
+    }
+   ],
+   "subtotal": 4979,
+   "gst": 2.49,
+   "qst": 4.97
+  },
+  {
+   "id": 10091,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-08T16:56:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 586
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 638
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 733
+    }
+   ],
+   "subtotal": 6552,
+   "gst": 3.28,
+   "qst": 6.54
+  },
+  {
+   "id": 10092,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-06T12:09:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 887
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 828
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 283
+    }
+   ],
+   "subtotal": 4942,
+   "gst": 2.47,
+   "qst": 4.93
+  },
+  {
+   "id": 10093,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-03T16:48:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 391
+    }
+   ],
+   "subtotal": 391,
+   "gst": 0.2,
+   "qst": 0.39
+  },
+  {
+   "id": 10094,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-03T17:40:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 643
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 460
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 284
+    }
+   ],
+   "subtotal": 1847,
+   "gst": 0.92,
+   "qst": 1.84
+  },
+  {
+   "id": 10095,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-10T07:45:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 385
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 551
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 683
+    }
+   ],
+   "subtotal": 3536,
+   "gst": 1.77,
+   "qst": 3.53
+  },
+  {
+   "id": 10096,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-18T16:13:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 544
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 672
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 781
+    }
+   ],
+   "subtotal": 5972,
+   "gst": 2.99,
+   "qst": 5.96
+  },
+  {
+   "id": 10097,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-02T07:22:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 424
+    }
+   ],
+   "subtotal": 1272,
+   "gst": 0.64,
+   "qst": 1.27
+  },
+  {
+   "id": 10098,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T14:50:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 438
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 777
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 540
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 760
+    }
+   ],
+   "subtotal": 6683,
+   "gst": 3.34,
+   "qst": 6.67
+  },
+  {
+   "id": 10099,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-13T17:14:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 614
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 654
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 682
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 630
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 519
+    }
+   ],
+   "subtotal": 7327,
+   "gst": 3.66,
+   "qst": 7.31
+  },
+  {
+   "id": 10100,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-19T10:08:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 606
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 784
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 817
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 423
+    }
+   ],
+   "subtotal": 7495,
+   "gst": 3.75,
+   "qst": 7.48
+  },
+  {
+   "id": 10101,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-12T09:15:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 769
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 558
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 409
+    }
+   ],
+   "subtotal": 4030,
+   "gst": 2.02,
+   "qst": 4.02
+  },
+  {
+   "id": 10102,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T08:40:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 354
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 450
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 401
+    }
+   ],
+   "subtotal": 2314,
+   "gst": 1.16,
+   "qst": 2.31
+  },
+  {
+   "id": 10103,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-14T18:14:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 647
+    }
+   ],
+   "subtotal": 1294,
+   "gst": 0.65,
+   "qst": 1.29
+  },
+  {
+   "id": 10104,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-15T13:20:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 724
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 513
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 255
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 690
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 484
+    }
+   ],
+   "subtotal": 7534,
+   "gst": 3.77,
+   "qst": 7.52
+  },
+  {
+   "id": 10105,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-14T15:43:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 679
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 894
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 683
+    }
+   ],
+   "subtotal": 6304,
+   "gst": 3.15,
+   "qst": 6.29
+  },
+  {
+   "id": 10106,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T15:22:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 260
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 358
+    }
+   ],
+   "subtotal": 2212,
+   "gst": 1.11,
+   "qst": 2.21
+  },
+  {
+   "id": 10107,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-12T15:21:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 804
+    }
+   ],
+   "subtotal": 3216,
+   "gst": 1.61,
+   "qst": 3.21
+  },
+  {
+   "id": 10108,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T13:58:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 465
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 651
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 878
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 508
+    }
+   ],
+   "subtotal": 4548,
+   "gst": 2.27,
+   "qst": 4.54
+  },
+  {
+   "id": 10109,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-03T17:12:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 844
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 479
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 789
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 723
+    }
+   ],
+   "subtotal": 9059,
+   "gst": 4.53,
+   "qst": 9.04
+  },
+  {
+   "id": 10110,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-06T14:00:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 399
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 729
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 730
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 523
+    }
+   ],
+   "subtotal": 6220,
+   "gst": 3.11,
+   "qst": 6.2
+  },
+  {
+   "id": 10111,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-02T08:52:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 559
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 746
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 621
+    }
+   ],
+   "subtotal": 4723,
+   "gst": 2.36,
+   "qst": 4.71
+  },
+  {
+   "id": 10112,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-13T15:10:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 793
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 261
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 550
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 842
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 440
+    }
+   ],
+   "subtotal": 4119,
+   "gst": 2.06,
+   "qst": 4.11
+  },
+  {
+   "id": 10113,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T15:03:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 811
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 452
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 793
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 369
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 520
+    }
+   ],
+   "subtotal": 5749,
+   "gst": 2.87,
+   "qst": 5.73
+  },
+  {
+   "id": 10114,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-12T13:26:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 753
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 418
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 414
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 826
+    }
+   ],
+   "subtotal": 6896,
+   "gst": 3.45,
+   "qst": 6.88
+  },
+  {
+   "id": 10115,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-11T08:32:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 279
+    }
+   ],
+   "subtotal": 837,
+   "gst": 0.42,
+   "qst": 0.83
+  },
+  {
+   "id": 10116,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T11:27:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 284
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 890
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 346
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 599
+    }
+   ],
+   "subtotal": 6963,
+   "gst": 3.48,
+   "qst": 6.95
+  },
+  {
+   "id": 10117,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-17T12:13:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 817
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 549
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 663
+    }
+   ],
+   "subtotal": 6750,
+   "gst": 3.38,
+   "qst": 6.73
+  },
+  {
+   "id": 10118,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-02T10:52:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 446
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 380
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 291
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 808
+    }
+   ],
+   "subtotal": 6001,
+   "gst": 3.0,
+   "qst": 5.99
+  },
+  {
+   "id": 10119,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-02T13:49:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 762
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 881
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 467
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 890
+    }
+   ],
+   "subtotal": 8313,
+   "gst": 4.16,
+   "qst": 8.29
+  },
+  {
+   "id": 10120,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-09T11:11:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 627
+    }
+   ],
+   "subtotal": 627,
+   "gst": 0.31,
+   "qst": 0.63
+  },
+  {
+   "id": 10121,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-19T17:09:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 270
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 759
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 371
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 707
+    }
+   ],
+   "subtotal": 4768,
+   "gst": 2.38,
+   "qst": 4.76
+  },
+  {
+   "id": 10122,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T07:17:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 334
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 467
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 687
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 374
+    }
+   ],
+   "subtotal": 3263,
+   "gst": 1.63,
+   "qst": 3.25
+  },
+  {
+   "id": 10123,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-20T08:24:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 441
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 398
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 550
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 721
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 303
+    }
+   ],
+   "subtotal": 7301,
+   "gst": 3.65,
+   "qst": 7.28
+  },
+  {
+   "id": 10124,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-12T17:10:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 748
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 573
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 731
+    }
+   ],
+   "subtotal": 4993,
+   "gst": 2.5,
+   "qst": 4.98
+  },
+  {
+   "id": 10125,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-10T16:27:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 713
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 549
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 886
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 870
+    }
+   ],
+   "subtotal": 7995,
+   "gst": 4.0,
+   "qst": 7.98
+  },
+  {
+   "id": 10126,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-09T13:10:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 635
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 712
+    }
+   ],
+   "subtotal": 3964,
+   "gst": 1.98,
+   "qst": 3.95
+  },
+  {
+   "id": 10127,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-08T11:38:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 394
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 530
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 605
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 802
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 640
+    }
+   ],
+   "subtotal": 8024,
+   "gst": 4.01,
+   "qst": 8.0
+  },
+  {
+   "id": 10128,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-01T13:29:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 726
+    }
+   ],
+   "subtotal": 2904,
+   "gst": 1.45,
+   "qst": 2.9
+  },
+  {
+   "id": 10129,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-10T12:36:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 314
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 843
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 784
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 768
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 443
+    }
+   ],
+   "subtotal": 10624,
+   "gst": 5.31,
+   "qst": 10.6
+  },
+  {
+   "id": 10130,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-01T08:02:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 779
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 295
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 358
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 333
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 861
+    }
+   ],
+   "subtotal": 8695,
+   "gst": 4.35,
+   "qst": 8.67
+  },
+  {
+   "id": 10131,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-19T16:08:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 850
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 517
+    }
+   ],
+   "subtotal": 4434,
+   "gst": 2.22,
+   "qst": 4.42
+  },
+  {
+   "id": 10132,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-03T16:40:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 455
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 335
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 285
+    }
+   ],
+   "subtotal": 2990,
+   "gst": 1.5,
+   "qst": 2.98
+  },
+  {
+   "id": 10133,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-02T11:22:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 513
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 341
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 437
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 629
+    }
+   ],
+   "subtotal": 4201,
+   "gst": 2.1,
+   "qst": 4.19
+  },
+  {
+   "id": 10134,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-16T07:06:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 298
+    }
+   ],
+   "subtotal": 298,
+   "gst": 0.15,
+   "qst": 0.3
+  },
+  {
+   "id": 10135,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-11T12:16:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 453
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 853
+    }
+   ],
+   "subtotal": 3012,
+   "gst": 1.51,
+   "qst": 3.0
+  },
+  {
+   "id": 10136,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-20T12:56:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 742
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 701
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 262
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 286
+    }
+   ],
+   "subtotal": 4724,
+   "gst": 2.36,
+   "qst": 4.71
+  },
+  {
+   "id": 10137,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-04T17:23:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 644
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 713
+    }
+   ],
+   "subtotal": 1357,
+   "gst": 0.68,
+   "qst": 1.35
+  },
+  {
+   "id": 10138,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-14T13:15:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 308
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 816
+    }
+   ],
+   "subtotal": 3880,
+   "gst": 1.94,
+   "qst": 3.87
+  },
+  {
+   "id": 10139,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T08:09:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 834
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 421
+    }
+   ],
+   "subtotal": 3765,
+   "gst": 1.88,
+   "qst": 3.76
+  },
+  {
+   "id": 10140,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-10T09:40:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 823
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 372
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 623
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 494
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 649
+    }
+   ],
+   "subtotal": 6139,
+   "gst": 3.07,
+   "qst": 6.12
+  },
+  {
+   "id": 10141,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-17T11:11:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 773
+    }
+   ],
+   "subtotal": 2319,
+   "gst": 1.16,
+   "qst": 2.31
+  },
+  {
+   "id": 10142,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T08:56:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 668
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 835
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 434
+    }
+   ],
+   "subtotal": 4041,
+   "gst": 2.02,
+   "qst": 4.03
+  },
+  {
+   "id": 10143,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-16T08:00:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 530
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 390
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 846
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 260
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 306
+    }
+   ],
+   "subtotal": 6336,
+   "gst": 3.17,
+   "qst": 6.32
+  },
+  {
+   "id": 10144,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-17T08:07:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 522
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 826
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 417
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 838
+    }
+   ],
+   "subtotal": 5627,
+   "gst": 2.81,
+   "qst": 5.61
+  },
+  {
+   "id": 10145,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-18T09:01:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 578
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 840
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 360
+    }
+   ],
+   "subtotal": 5596,
+   "gst": 2.8,
+   "qst": 5.58
+  },
+  {
+   "id": 10146,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-01T07:06:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 883
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 355
+    }
+   ],
+   "subtotal": 2476,
+   "gst": 1.24,
+   "qst": 2.47
+  },
+  {
+   "id": 10147,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-04T18:11:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 863
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 785
+    }
+   ],
+   "subtotal": 4003,
+   "gst": 2.0,
+   "qst": 3.99
+  },
+  {
+   "id": 10148,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-04T08:07:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 726
+    }
+   ],
+   "subtotal": 726,
+   "gst": 0.36,
+   "qst": 0.72
+  },
+  {
+   "id": 10149,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-12T12:25:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 482
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 656
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 900
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 861
+    }
+   ],
+   "subtotal": 7932,
+   "gst": 3.97,
+   "qst": 7.91
+  },
+  {
+   "id": 10150,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-12T10:55:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 827
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 824
+    }
+   ],
+   "subtotal": 6604,
+   "gst": 3.3,
+   "qst": 6.59
+  },
+  {
+   "id": 10151,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-15T17:02:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 623
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 320
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 455
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 480
+    }
+   ],
+   "subtotal": 3563,
+   "gst": 1.78,
+   "qst": 3.55
+  },
+  {
+   "id": 10152,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-02T16:06:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 888
+    }
+   ],
+   "subtotal": 2664,
+   "gst": 1.33,
+   "qst": 2.66
+  },
+  {
+   "id": 10153,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-17T11:05:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 694
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 544
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 605
+    }
+   ],
+   "subtotal": 3053,
+   "gst": 1.53,
+   "qst": 3.05
+  },
+  {
+   "id": 10154,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-19T10:41:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 700
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 550
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 530
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 809
+    }
+   ],
+   "subtotal": 4899,
+   "gst": 2.45,
+   "qst": 4.89
+  },
+  {
+   "id": 10155,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-19T13:00:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 721
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 877
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 567
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 591
+    }
+   ],
+   "subtotal": 8244,
+   "gst": 4.12,
+   "qst": 8.22
+  },
+  {
+   "id": 10156,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-18T08:38:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 581
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 753
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 471
+    }
+   ],
+   "subtotal": 4834,
+   "gst": 2.42,
+   "qst": 4.82
+  },
+  {
+   "id": 10157,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-05T13:21:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 779
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 612
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 783
+    }
+   ],
+   "subtotal": 4010,
+   "gst": 2.0,
+   "qst": 4.0
+  },
+  {
+   "id": 10158,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-14T15:37:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 881
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 780
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 525
+    }
+   ],
+   "subtotal": 6202,
+   "gst": 3.1,
+   "qst": 6.19
+  },
+  {
+   "id": 10159,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-20T16:07:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 835
+    }
+   ],
+   "subtotal": 3340,
+   "gst": 1.67,
+   "qst": 3.33
+  },
+  {
+   "id": 10160,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-16T13:28:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 544
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 549
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 788
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 579
+    }
+   ],
+   "subtotal": 9291,
+   "gst": 4.65,
+   "qst": 9.27
+  },
+  {
+   "id": 10161,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-08T12:13:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 398
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 845
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 588
+    }
+   ],
+   "subtotal": 5162,
+   "gst": 2.58,
+   "qst": 5.15
+  },
+  {
+   "id": 10162,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-20T17:22:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 298
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 557
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 801
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 779
+    }
+   ],
+   "subtotal": 8045,
+   "gst": 4.02,
+   "qst": 8.02
+  },
+  {
+   "id": 10163,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-20T16:21:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 787
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 669
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 824
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 442
+    }
+   ],
+   "subtotal": 5636,
+   "gst": 2.82,
+   "qst": 5.62
+  },
+  {
+   "id": 10164,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-17T10:32:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 424
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 625
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 774
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 551
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 771
+    }
+   ],
+   "subtotal": 7485,
+   "gst": 3.74,
+   "qst": 7.47
+  },
+  {
+   "id": 10165,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-01T11:45:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 311
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 611
+    }
+   ],
+   "subtotal": 1233,
+   "gst": 0.62,
+   "qst": 1.23
+  },
+  {
+   "id": 10166,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-06T15:48:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 657
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 280
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 759
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 794
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 838
+    }
+   ],
+   "subtotal": 7827,
+   "gst": 3.91,
+   "qst": 7.81
+  },
+  {
+   "id": 10167,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-09T17:06:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 352
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 785
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 877
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 262
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 397
+    }
+   ],
+   "subtotal": 6883,
+   "gst": 3.44,
+   "qst": 6.87
+  },
+  {
+   "id": 10168,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-06T12:00:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 446
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 270
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 655
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 700
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 505
+    }
+   ],
+   "subtotal": 5438,
+   "gst": 2.72,
+   "qst": 5.42
+  },
+  {
+   "id": 10169,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-08T08:11:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 867
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 319
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 848
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 566
+    }
+   ],
+   "subtotal": 10400,
+   "gst": 5.2,
+   "qst": 10.37
+  },
+  {
+   "id": 10170,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-13T12:25:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 441
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 655
+    }
+   ],
+   "subtotal": 3729,
+   "gst": 1.86,
+   "qst": 3.72
+  },
+  {
+   "id": 10171,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-12T10:27:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 609
+    }
+   ],
+   "subtotal": 2436,
+   "gst": 1.22,
+   "qst": 2.43
+  },
+  {
+   "id": 10172,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T11:34:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 599
+    }
+   ],
+   "subtotal": 599,
+   "gst": 0.3,
+   "qst": 0.6
+  },
+  {
+   "id": 10173,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-19T10:19:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 728
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 626
+    }
+   ],
+   "subtotal": 4164,
+   "gst": 2.08,
+   "qst": 4.15
+  },
+  {
+   "id": 10174,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-17T08:34:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 482
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 517
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 851
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 663
+    }
+   ],
+   "subtotal": 6728,
+   "gst": 3.36,
+   "qst": 6.71
+  },
+  {
+   "id": 10175,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T17:57:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 279
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 568
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 338
+    }
+   ],
+   "subtotal": 3604,
+   "gst": 1.8,
+   "qst": 3.59
+  },
+  {
+   "id": 10176,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-03T10:18:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 762
+    }
+   ],
+   "subtotal": 2286,
+   "gst": 1.14,
+   "qst": 2.28
+  },
+  {
+   "id": 10177,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-12T17:51:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 539
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 725
+    }
+   ],
+   "subtotal": 5056,
+   "gst": 2.53,
+   "qst": 5.04
+  },
+  {
+   "id": 10178,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-08T18:43:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 723
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 610
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 436
+    }
+   ],
+   "subtotal": 3599,
+   "gst": 1.8,
+   "qst": 3.59
+  },
+  {
+   "id": 10179,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-05T13:47:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 873
+    }
+   ],
+   "subtotal": 873,
+   "gst": 0.44,
+   "qst": 0.87
+  },
+  {
+   "id": 10180,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T18:33:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 894
+    }
+   ],
+   "subtotal": 2682,
+   "gst": 1.34,
+   "qst": 2.68
+  },
+  {
+   "id": 10181,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-12T18:58:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 250
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 293
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 500
+    }
+   ],
+   "subtotal": 2129,
+   "gst": 1.06,
+   "qst": 2.12
+  },
+  {
+   "id": 10182,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-14T14:59:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 880
+    }
+   ],
+   "subtotal": 3520,
+   "gst": 1.76,
+   "qst": 3.51
+  },
+  {
+   "id": 10183,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-18T11:11:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 770
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 688
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 751
+    }
+   ],
+   "subtotal": 5958,
+   "gst": 2.98,
+   "qst": 5.94
+  },
+  {
+   "id": 10184,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T10:45:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 806
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 310
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 605
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 456
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 390
+    }
+   ],
+   "subtotal": 5673,
+   "gst": 2.84,
+   "qst": 5.66
+  },
+  {
+   "id": 10185,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-19T10:21:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 386
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 556
+    }
+   ],
+   "subtotal": 3212,
+   "gst": 1.61,
+   "qst": 3.2
+  },
+  {
+   "id": 10186,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-13T10:07:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 423
+    }
+   ],
+   "subtotal": 1692,
+   "gst": 0.85,
+   "qst": 1.69
+  },
+  {
+   "id": 10187,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-04T09:20:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 748
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 311
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 451
+    }
+   ],
+   "subtotal": 3908,
+   "gst": 1.95,
+   "qst": 3.9
+  },
+  {
+   "id": 10188,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-14T14:12:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 546
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 296
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 747
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 827
+    }
+   ],
+   "subtotal": 7403,
+   "gst": 3.7,
+   "qst": 7.38
+  },
+  {
+   "id": 10189,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-17T17:10:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 617
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 892
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 501
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 278
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 398
+    }
+   ],
+   "subtotal": 6944,
+   "gst": 3.47,
+   "qst": 6.93
+  },
+  {
+   "id": 10190,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-12T12:14:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 881
+    }
+   ],
+   "subtotal": 2643,
+   "gst": 1.32,
+   "qst": 2.64
+  },
+  {
+   "id": 10191,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-06T11:38:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 509
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 292
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 301
+    }
+   ],
+   "subtotal": 3023,
+   "gst": 1.51,
+   "qst": 3.02
+  },
+  {
+   "id": 10192,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-17T13:09:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 395
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 417
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 661
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 700
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 473
+    }
+   ],
+   "subtotal": 5519,
+   "gst": 2.76,
+   "qst": 5.51
+  },
+  {
+   "id": 10193,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-10T07:28:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 776
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 596
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 259
+    }
+   ],
+   "subtotal": 4196,
+   "gst": 2.1,
+   "qst": 4.19
+  },
+  {
+   "id": 10194,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-11T16:42:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 831
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 337
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 779
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 797
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 660
+    }
+   ],
+   "subtotal": 10686,
+   "gst": 5.34,
+   "qst": 10.66
+  },
+  {
+   "id": 10195,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T09:42:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 627
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 556
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 443
+    }
+   ],
+   "subtotal": 4063,
+   "gst": 2.03,
+   "qst": 4.05
+  },
+  {
+   "id": 10196,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-09T18:31:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 618
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 828
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 517
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 434
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 476
+    }
+   ],
+   "subtotal": 7540,
+   "gst": 3.77,
+   "qst": 7.52
+  },
+  {
+   "id": 10197,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-15T09:55:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 481
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 775
+    }
+   ],
+   "subtotal": 2699,
+   "gst": 1.35,
+   "qst": 2.69
+  },
+  {
+   "id": 10198,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-08T07:23:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 891
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 721
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 807
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 826
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 390
+    }
+   ],
+   "subtotal": 6882,
+   "gst": 3.44,
+   "qst": 6.86
+  },
+  {
+   "id": 10199,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T16:55:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 720
+    }
+   ],
+   "subtotal": 1440,
+   "gst": 0.72,
+   "qst": 1.44
+  },
+  {
+   "id": 10200,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-12T15:47:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 613
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 599
+    }
+   ],
+   "subtotal": 2410,
+   "gst": 1.2,
+   "qst": 2.4
+  },
+  {
+   "id": 10201,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-15T08:50:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 294
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 352
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 867
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 498
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 447
+    }
+   ],
+   "subtotal": 6672,
+   "gst": 3.34,
+   "qst": 6.66
+  },
+  {
+   "id": 10202,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-10T17:42:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 325
+    }
+   ],
+   "subtotal": 325,
+   "gst": 0.16,
+   "qst": 0.32
+  },
+  {
+   "id": 10203,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-02T08:11:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 801
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 704
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 600
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 763
+    }
+   ],
+   "subtotal": 8167,
+   "gst": 4.08,
+   "qst": 8.15
+  },
+  {
+   "id": 10204,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-11T16:29:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 737
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 652
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 619
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 568
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 466
+    }
+   ],
+   "subtotal": 7777,
+   "gst": 3.89,
+   "qst": 7.76
+  },
+  {
+   "id": 10205,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-13T11:04:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 256
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 591
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 504
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 896
+    }
+   ],
+   "subtotal": 4532,
+   "gst": 2.27,
+   "qst": 4.52
+  },
+  {
+   "id": 10206,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-12T15:54:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 832
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 284
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 454
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 621
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 394
+    }
+   ],
+   "subtotal": 4927,
+   "gst": 2.46,
+   "qst": 4.91
+  },
+  {
+   "id": 10207,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-08T12:09:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 592
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 580
+    }
+   ],
+   "subtotal": 4108,
+   "gst": 2.05,
+   "qst": 4.1
+  },
+  {
+   "id": 10208,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-05T11:46:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 714
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 655
+    }
+   ],
+   "subtotal": 3334,
+   "gst": 1.67,
+   "qst": 3.33
+  },
+  {
+   "id": 10209,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-14T18:55:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 325
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 848
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 844
+    }
+   ],
+   "subtotal": 4355,
+   "gst": 2.18,
+   "qst": 4.34
+  },
+  {
+   "id": 10210,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-06T17:17:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 429
+    }
+   ],
+   "subtotal": 1287,
+   "gst": 0.64,
+   "qst": 1.28
+  },
+  {
+   "id": 10211,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-17T17:06:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 473
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 708
+    }
+   ],
+   "subtotal": 3305,
+   "gst": 1.65,
+   "qst": 3.3
+  },
+  {
+   "id": 10212,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-11T18:08:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 382
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 331
+    }
+   ],
+   "subtotal": 713,
+   "gst": 0.36,
+   "qst": 0.71
+  },
+  {
+   "id": 10213,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-07T12:20:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 799
+    }
+   ],
+   "subtotal": 2397,
+   "gst": 1.2,
+   "qst": 2.39
+  },
+  {
+   "id": 10214,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-02T08:40:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 665
+    }
+   ],
+   "subtotal": 2660,
+   "gst": 1.33,
+   "qst": 2.65
+  },
+  {
+   "id": 10215,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-17T08:22:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 862
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 724
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 574
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 307
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 410
+    }
+   ],
+   "subtotal": 8345,
+   "gst": 4.17,
+   "qst": 8.32
+  },
+  {
+   "id": 10216,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-02T17:19:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 801
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 866
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 485
+    }
+   ],
+   "subtotal": 5590,
+   "gst": 2.8,
+   "qst": 5.58
+  },
+  {
+   "id": 10217,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-03T07:39:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 822
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 785
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 385
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 821
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 621
+    }
+   ],
+   "subtotal": 8240,
+   "gst": 4.12,
+   "qst": 8.22
+  },
+  {
+   "id": 10218,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-05T09:55:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 806
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 818
+    }
+   ],
+   "subtotal": 2442,
+   "gst": 1.22,
+   "qst": 2.44
+  },
+  {
+   "id": 10219,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-13T14:13:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 609
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 702
+    }
+   ],
+   "subtotal": 2013,
+   "gst": 1.01,
+   "qst": 2.01
+  },
+  {
+   "id": 10220,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-08T07:16:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 265
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 609
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 827
+    }
+   ],
+   "subtotal": 4355,
+   "gst": 2.18,
+   "qst": 4.34
+  },
+  {
+   "id": 10221,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-14T17:17:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 497
+    }
+   ],
+   "subtotal": 1988,
+   "gst": 0.99,
+   "qst": 1.98
+  },
+  {
+   "id": 10222,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-08T09:20:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 833
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 523
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 539
+    }
+   ],
+   "subtotal": 5375,
+   "gst": 2.69,
+   "qst": 5.36
+  },
+  {
+   "id": 10223,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-05T11:09:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 467
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 464
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 297
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 695
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 275
+    }
+   ],
+   "subtotal": 5438,
+   "gst": 2.72,
+   "qst": 5.42
+  },
+  {
+   "id": 10224,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-08T16:27:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 349
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 656
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 597
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 593
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 456
+    }
+   ],
+   "subtotal": 9343,
+   "gst": 4.67,
+   "qst": 9.32
+  },
+  {
+   "id": 10225,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T09:33:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 299
+    }
+   ],
+   "subtotal": 299,
+   "gst": 0.15,
+   "qst": 0.3
+  },
+  {
+   "id": 10226,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-08T18:04:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 479
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 898
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 792
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 329
+    }
+   ],
+   "subtotal": 4862,
+   "gst": 2.43,
+   "qst": 4.85
+  },
+  {
+   "id": 10227,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-12T11:00:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 265
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 320
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 770
+    }
+   ],
+   "subtotal": 3030,
+   "gst": 1.52,
+   "qst": 3.02
+  },
+  {
+   "id": 10228,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-13T09:24:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 714
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 811
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 525
+    }
+   ],
+   "subtotal": 5247,
+   "gst": 2.62,
+   "qst": 5.23
+  },
+  {
+   "id": 10229,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-20T07:58:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 900
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 872
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 875
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 496
+    }
+   ],
+   "subtotal": 8153,
+   "gst": 4.08,
+   "qst": 8.13
+  },
+  {
+   "id": 10230,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T18:41:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 703
+    }
+   ],
+   "subtotal": 2109,
+   "gst": 1.05,
+   "qst": 2.1
+  },
+  {
+   "id": 10231,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-11T08:40:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 856
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 490
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 613
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 652
+    }
+   ],
+   "subtotal": 7632,
+   "gst": 3.82,
+   "qst": 7.61
+  },
+  {
+   "id": 10232,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-12T10:43:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 877
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 734
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 784
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 834
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 317
+    }
+   ],
+   "subtotal": 10278,
+   "gst": 5.14,
+   "qst": 10.25
+  },
+  {
+   "id": 10233,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-14T08:26:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 431
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 579
+    }
+   ],
+   "subtotal": 2303,
+   "gst": 1.15,
+   "qst": 2.3
+  },
+  {
+   "id": 10234,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-13T11:28:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 634
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 615
+    }
+   ],
+   "subtotal": 3747,
+   "gst": 1.87,
+   "qst": 3.74
+  },
+  {
+   "id": 10235,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T15:42:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 428
+    }
+   ],
+   "subtotal": 1712,
+   "gst": 0.86,
+   "qst": 1.71
+  },
+  {
+   "id": 10236,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-09T07:37:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 785
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 508
+    }
+   ],
+   "subtotal": 4387,
+   "gst": 2.19,
+   "qst": 4.38
+  },
+  {
+   "id": 10237,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T10:08:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 581
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 521
+    }
+   ],
+   "subtotal": 2785,
+   "gst": 1.39,
+   "qst": 2.78
+  },
+  {
+   "id": 10238,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-19T09:59:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 294
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 634
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 552
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 872
+    }
+   ],
+   "subtotal": 7458,
+   "gst": 3.73,
+   "qst": 7.44
+  },
+  {
+   "id": 10239,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-15T18:53:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 314
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 587
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 706
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 788
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 276
+    }
+   ],
+   "subtotal": 7078,
+   "gst": 3.54,
+   "qst": 7.06
+  },
+  {
+   "id": 10240,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-10T15:21:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 430
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 657
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 774
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 455
+    }
+   ],
+   "subtotal": 6806,
+   "gst": 3.4,
+   "qst": 6.79
+  },
+  {
+   "id": 10241,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-11T14:55:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 342
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 834
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 758
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 827
+    }
+   ],
+   "subtotal": 3588,
+   "gst": 1.79,
+   "qst": 3.58
+  },
+  {
+   "id": 10242,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-05T12:21:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 847
+    }
+   ],
+   "subtotal": 3388,
+   "gst": 1.69,
+   "qst": 3.38
+  },
+  {
+   "id": 10243,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-10T15:25:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 440
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 782
+    }
+   ],
+   "subtotal": 2786,
+   "gst": 1.39,
+   "qst": 2.78
+  },
+  {
+   "id": 10244,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-11T10:29:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 564
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 639
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 562
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 303
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 725
+    }
+   ],
+   "subtotal": 6309,
+   "gst": 3.15,
+   "qst": 6.29
+  },
+  {
+   "id": 10245,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-07T10:03:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 571
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 668
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 286
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 699
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 464
+    }
+   ],
+   "subtotal": 4423,
+   "gst": 2.21,
+   "qst": 4.41
+  },
+  {
+   "id": 10246,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-18T18:51:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 300
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 860
+    }
+   ],
+   "subtotal": 1160,
+   "gst": 0.58,
+   "qst": 1.16
+  },
+  {
+   "id": 10247,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T08:03:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 551
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 399
+    }
+   ],
+   "subtotal": 1900,
+   "gst": 0.95,
+   "qst": 1.9
+  },
+  {
+   "id": 10248,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-18T18:09:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 703
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 408
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 292
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 550
+    }
+   ],
+   "subtotal": 6525,
+   "gst": 3.26,
+   "qst": 6.51
+  },
+  {
+   "id": 10249,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-18T18:05:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 811
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 486
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 585
+    }
+   ],
+   "subtotal": 3990,
+   "gst": 2.0,
+   "qst": 3.98
+  },
+  {
+   "id": 10250,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T17:33:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 438
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 661
+    }
+   ],
+   "subtotal": 2859,
+   "gst": 1.43,
+   "qst": 2.85
+  },
+  {
+   "id": 10251,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-08T16:59:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 751
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 758
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 746
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 862
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 456
+    }
+   ],
+   "subtotal": 7545,
+   "gst": 3.77,
+   "qst": 7.53
+  },
+  {
+   "id": 10252,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-08T12:47:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 251
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 405
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 301
+    }
+   ],
+   "subtotal": 1964,
+   "gst": 0.98,
+   "qst": 1.96
+  },
+  {
+   "id": 10253,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-17T16:06:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 555
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 347
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 415
+    }
+   ],
+   "subtotal": 2358,
+   "gst": 1.18,
+   "qst": 2.35
+  },
+  {
+   "id": 10254,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-16T11:09:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 675
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 328
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 618
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 589
+    }
+   ],
+   "subtotal": 4159,
+   "gst": 2.08,
+   "qst": 4.15
+  },
+  {
+   "id": 10255,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-02T15:16:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 494
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 758
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 582
+    }
+   ],
+   "subtotal": 2592,
+   "gst": 1.3,
+   "qst": 2.59
+  },
+  {
+   "id": 10256,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-19T10:44:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 663
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 380
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 347
+    }
+   ],
+   "subtotal": 3443,
+   "gst": 1.72,
+   "qst": 3.43
+  },
+  {
+   "id": 10257,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-19T08:05:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 407
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 684
+    }
+   ],
+   "subtotal": 1498,
+   "gst": 0.75,
+   "qst": 1.49
+  },
+  {
+   "id": 10258,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-19T09:00:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 499
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 501
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 350
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 883
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 560
+    }
+   ],
+   "subtotal": 5435,
+   "gst": 2.72,
+   "qst": 5.42
+  },
+  {
+   "id": 10259,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-08T17:21:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 283
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 401
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 404
+    }
+   ],
+   "subtotal": 2742,
+   "gst": 1.37,
+   "qst": 2.74
+  },
+  {
+   "id": 10260,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T16:40:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 288
+    }
+   ],
+   "subtotal": 1152,
+   "gst": 0.58,
+   "qst": 1.15
+  },
+  {
+   "id": 10261,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-12T16:10:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 624
+    }
+   ],
+   "subtotal": 624,
+   "gst": 0.31,
+   "qst": 0.62
+  },
+  {
+   "id": 10262,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-04T08:50:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 388
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 304
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 854
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 645
+    }
+   ],
+   "subtotal": 8460,
+   "gst": 4.23,
+   "qst": 8.44
+  },
+  {
+   "id": 10263,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-11T13:25:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 452
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 825
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 838
+    }
+   ],
+   "subtotal": 7556,
+   "gst": 3.78,
+   "qst": 7.54
+  },
+  {
+   "id": 10264,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T16:01:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 859
+    }
+   ],
+   "subtotal": 2577,
+   "gst": 1.29,
+   "qst": 2.57
+  },
+  {
+   "id": 10265,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T08:22:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 670
+    }
+   ],
+   "subtotal": 2680,
+   "gst": 1.34,
+   "qst": 2.67
+  },
+  {
+   "id": 10266,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-06T13:17:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 549
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 527
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 667
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 373
+    }
+   ],
+   "subtotal": 4490,
+   "gst": 2.24,
+   "qst": 4.48
+  },
+  {
+   "id": 10267,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-20T10:54:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 421
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 874
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 761
+    }
+   ],
+   "subtotal": 6168,
+   "gst": 3.08,
+   "qst": 6.15
+  },
+  {
+   "id": 10268,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-12T17:06:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 250
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 501
+    }
+   ],
+   "subtotal": 751,
+   "gst": 0.38,
+   "qst": 0.75
+  },
+  {
+   "id": 10269,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-12T18:01:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 388
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 327
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 704
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 620
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 784
+    }
+   ],
+   "subtotal": 9968,
+   "gst": 4.98,
+   "qst": 9.94
+  },
+  {
+   "id": 10270,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-05T18:38:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 820
+    }
+   ],
+   "subtotal": 820,
+   "gst": 0.41,
+   "qst": 0.82
+  },
+  {
+   "id": 10271,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-09T17:48:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 744
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 527
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 851
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 651
+    }
+   ],
+   "subtotal": 5112,
+   "gst": 2.56,
+   "qst": 5.1
+  },
+  {
+   "id": 10272,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-12T18:57:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 680
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 336
+    }
+   ],
+   "subtotal": 2024,
+   "gst": 1.01,
+   "qst": 2.02
+  },
+  {
+   "id": 10273,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-06T17:19:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 838
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 795
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 455
+    }
+   ],
+   "subtotal": 3381,
+   "gst": 1.69,
+   "qst": 3.37
+  },
+  {
+   "id": 10274,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-10T14:12:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 642
+    }
+   ],
+   "subtotal": 1926,
+   "gst": 0.96,
+   "qst": 1.92
+  },
+  {
+   "id": 10275,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-11T07:09:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 662
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 620
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 644
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 365
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 763
+    }
+   ],
+   "subtotal": 10587,
+   "gst": 5.29,
+   "qst": 10.56
+  },
+  {
+   "id": 10276,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-04T11:28:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 822
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 328
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 621
+    }
+   ],
+   "subtotal": 7084,
+   "gst": 3.54,
+   "qst": 7.07
+  },
+  {
+   "id": 10277,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T15:06:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 612
+    }
+   ],
+   "subtotal": 1836,
+   "gst": 0.92,
+   "qst": 1.83
+  },
+  {
+   "id": 10278,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-05T15:47:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 363
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 430
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 663
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 659
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 594
+    }
+   ],
+   "subtotal": 7328,
+   "gst": 3.66,
+   "qst": 7.31
+  },
+  {
+   "id": 10279,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-05T09:14:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 386
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 317
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 764
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 841
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 469
+    }
+   ],
+   "subtotal": 6431,
+   "gst": 3.22,
+   "qst": 6.41
+  },
+  {
+   "id": 10280,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-13T16:57:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 539
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 544
+    }
+   ],
+   "subtotal": 2715,
+   "gst": 1.36,
+   "qst": 2.71
+  },
+  {
+   "id": 10281,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T12:01:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 867
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 872
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 566
+    }
+   ],
+   "subtotal": 4615,
+   "gst": 2.31,
+   "qst": 4.6
+  },
+  {
+   "id": 10282,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-11T12:33:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 582
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 718
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 707
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 706
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 290
+    }
+   ],
+   "subtotal": 3710,
+   "gst": 1.86,
+   "qst": 3.7
+  },
+  {
+   "id": 10283,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-03T16:07:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 819
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 841
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 478
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 766
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 633
+    }
+   ],
+   "subtotal": 7937,
+   "gst": 3.97,
+   "qst": 7.92
+  },
+  {
+   "id": 10284,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-20T14:12:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 481
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 630
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 507
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 839
+    }
+   ],
+   "subtotal": 7431,
+   "gst": 3.72,
+   "qst": 7.41
+  },
+  {
+   "id": 10285,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T11:12:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 364
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 539
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 778
+    }
+   ],
+   "subtotal": 2584,
+   "gst": 1.29,
+   "qst": 2.58
+  },
+  {
+   "id": 10286,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-02T18:11:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 273
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 314
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 677
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 821
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 828
+    }
+   ],
+   "subtotal": 6606,
+   "gst": 3.3,
+   "qst": 6.59
+  },
+  {
+   "id": 10287,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-11T14:57:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 715
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 359
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 732
+    }
+   ],
+   "subtotal": 3988,
+   "gst": 1.99,
+   "qst": 3.98
+  },
+  {
+   "id": 10288,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-07T18:17:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 770
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 612
+    }
+   ],
+   "subtotal": 3534,
+   "gst": 1.77,
+   "qst": 3.53
+  },
+  {
+   "id": 10289,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T12:21:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 414
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 391
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 469
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 278
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 724
+    }
+   ],
+   "subtotal": 4743,
+   "gst": 2.37,
+   "qst": 4.73
+  },
+  {
+   "id": 10290,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-15T08:36:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 746
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 257
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 613
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 350
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 454
+    }
+   ],
+   "subtotal": 5982,
+   "gst": 2.99,
+   "qst": 5.97
+  },
+  {
+   "id": 10291,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T16:09:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 659
+    }
+   ],
+   "subtotal": 1318,
+   "gst": 0.66,
+   "qst": 1.31
+  },
+  {
+   "id": 10292,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-01T13:36:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 314
+    }
+   ],
+   "subtotal": 1256,
+   "gst": 0.63,
+   "qst": 1.25
+  },
+  {
+   "id": 10293,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-08T17:02:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 498
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 250
+    }
+   ],
+   "subtotal": 998,
+   "gst": 0.5,
+   "qst": 1.0
+  },
+  {
+   "id": 10294,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-13T07:04:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 519
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 729
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 356
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 441
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 880
+    }
+   ],
+   "subtotal": 7159,
+   "gst": 3.58,
+   "qst": 7.14
+  },
+  {
+   "id": 10295,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-20T11:29:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 764
+    }
+   ],
+   "subtotal": 764,
+   "gst": 0.38,
+   "qst": 0.76
+  },
+  {
+   "id": 10296,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-17T12:43:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 823
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 274
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 463
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 689
+    }
+   ],
+   "subtotal": 4601,
+   "gst": 2.3,
+   "qst": 4.59
+  },
+  {
+   "id": 10297,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-10T09:31:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 353
+    }
+   ],
+   "subtotal": 706,
+   "gst": 0.35,
+   "qst": 0.7
+  },
+  {
+   "id": 10298,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-01T17:43:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 446
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 326
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 863
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 716
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 331
+    }
+   ],
+   "subtotal": 6053,
+   "gst": 3.03,
+   "qst": 6.04
+  },
+  {
+   "id": 10299,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-10T12:01:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 434
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 702
+    }
+   ],
+   "subtotal": 2540,
+   "gst": 1.27,
+   "qst": 2.53
+  },
+  {
+   "id": 10300,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-11T10:34:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 416
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 734
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 530
+    }
+   ],
+   "subtotal": 3474,
+   "gst": 1.74,
+   "qst": 3.47
+  },
+  {
+   "id": 10301,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T15:07:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 494
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 794
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 286
+    }
+   ],
+   "subtotal": 1574,
+   "gst": 0.79,
+   "qst": 1.57
+  },
+  {
+   "id": 10302,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-06T16:28:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 793
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 667
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 467
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 263
+    }
+   ],
+   "subtotal": 4176,
+   "gst": 2.09,
+   "qst": 4.17
+  },
+  {
+   "id": 10303,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T18:04:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 541
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 599
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 343
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 515
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 321
+    }
+   ],
+   "subtotal": 4295,
+   "gst": 2.15,
+   "qst": 4.28
+  },
+  {
+   "id": 10304,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-06T14:46:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 620
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 820
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 772
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 710
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 511
+    }
+   ],
+   "subtotal": 7989,
+   "gst": 3.99,
+   "qst": 7.97
+  },
+  {
+   "id": 10305,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-08T08:54:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 580
+    }
+   ],
+   "subtotal": 1740,
+   "gst": 0.87,
+   "qst": 1.74
+  },
+  {
+   "id": 10306,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-19T11:42:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 534
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 444
+    }
+   ],
+   "subtotal": 2046,
+   "gst": 1.02,
+   "qst": 2.04
+  },
+  {
+   "id": 10307,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-09T09:59:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 397
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 308
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 341
+    }
+   ],
+   "subtotal": 1728,
+   "gst": 0.86,
+   "qst": 1.72
+  },
+  {
+   "id": 10308,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-06T11:48:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 391
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 629
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 785
+    }
+   ],
+   "subtotal": 4239,
+   "gst": 2.12,
+   "qst": 4.23
+  },
+  {
+   "id": 10309,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-01T14:28:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 448
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 624
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 519
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 351
+    }
+   ],
+   "subtotal": 5819,
+   "gst": 2.91,
+   "qst": 5.8
+  },
+  {
+   "id": 10310,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T11:23:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 720
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 345
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 746
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 486
+    }
+   ],
+   "subtotal": 3818,
+   "gst": 1.91,
+   "qst": 3.81
+  },
+  {
+   "id": 10311,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-17T07:15:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 596
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 323
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 745
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 826
+    }
+   ],
+   "subtotal": 4657,
+   "gst": 2.33,
+   "qst": 4.65
+  },
+  {
+   "id": 10312,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-03T08:45:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 467
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 738
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 721
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 326
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 350
+    }
+   ],
+   "subtotal": 6725,
+   "gst": 3.36,
+   "qst": 6.71
+  },
+  {
+   "id": 10313,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-05T17:23:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 434
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 892
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 731
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 800
+    }
+   ],
+   "subtotal": 3725,
+   "gst": 1.86,
+   "qst": 3.72
+  },
+  {
+   "id": 10314,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-03T14:13:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 292
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 482
+    }
+   ],
+   "subtotal": 1840,
+   "gst": 0.92,
+   "qst": 1.84
+  },
+  {
+   "id": 10315,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T08:25:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 393
+    }
+   ],
+   "subtotal": 1572,
+   "gst": 0.79,
+   "qst": 1.57
+  },
+  {
+   "id": 10316,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-16T12:32:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 262
+    }
+   ],
+   "subtotal": 524,
+   "gst": 0.26,
+   "qst": 0.52
+  },
+  {
+   "id": 10317,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-01T16:23:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 886
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 731
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 717
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 579
+    }
+   ],
+   "subtotal": 6543,
+   "gst": 3.27,
+   "qst": 6.53
+  },
+  {
+   "id": 10318,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-13T09:16:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 408
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 871
+    }
+   ],
+   "subtotal": 3021,
+   "gst": 1.51,
+   "qst": 3.01
+  },
+  {
+   "id": 10319,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-02T09:14:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 530
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 390
+    }
+   ],
+   "subtotal": 1310,
+   "gst": 0.66,
+   "qst": 1.31
+  },
+  {
+   "id": 10320,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-04T07:57:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 849
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 509
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 404
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 667
+    }
+   ],
+   "subtotal": 5694,
+   "gst": 2.85,
+   "qst": 5.68
+  },
+  {
+   "id": 10321,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-17T16:43:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 429
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 325
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 557
+    }
+   ],
+   "subtotal": 4815,
+   "gst": 2.41,
+   "qst": 4.8
+  },
+  {
+   "id": 10322,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-09T17:52:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 696
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 834
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 511
+    }
+   ],
+   "subtotal": 4916,
+   "gst": 2.46,
+   "qst": 4.9
+  },
+  {
+   "id": 10323,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-01T14:30:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 889
+    }
+   ],
+   "subtotal": 889,
+   "gst": 0.44,
+   "qst": 0.89
+  },
+  {
+   "id": 10324,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-08T12:47:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 726
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 690
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 805
+    }
+   ],
+   "subtotal": 4442,
+   "gst": 2.22,
+   "qst": 4.43
+  },
+  {
+   "id": 10325,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-03T14:37:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 623
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 470
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 286
+    }
+   ],
+   "subtotal": 3718,
+   "gst": 1.86,
+   "qst": 3.71
+  },
+  {
+   "id": 10326,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-10T15:41:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 603
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 572
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 268
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 653
+    }
+   ],
+   "subtotal": 6475,
+   "gst": 3.24,
+   "qst": 6.46
+  },
+  {
+   "id": 10327,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-15T17:56:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 856
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 558
+    }
+   ],
+   "subtotal": 3386,
+   "gst": 1.69,
+   "qst": 3.38
+  },
+  {
+   "id": 10328,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-08T07:01:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 265
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 824
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 321
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 337
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 254
+    }
+   ],
+   "subtotal": 5329,
+   "gst": 2.66,
+   "qst": 5.32
+  },
+  {
+   "id": 10329,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-12T12:18:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 453
+    }
+   ],
+   "subtotal": 453,
+   "gst": 0.23,
+   "qst": 0.45
+  },
+  {
+   "id": 10330,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-11T12:32:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 514
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 335
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 521
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 889
+    }
+   ],
+   "subtotal": 4322,
+   "gst": 2.16,
+   "qst": 4.31
+  },
+  {
+   "id": 10331,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-04T08:37:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 869
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 407
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 644
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 484
+    }
+   ],
+   "subtotal": 5205,
+   "gst": 2.6,
+   "qst": 5.19
+  },
+  {
+   "id": 10332,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-19T10:06:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 729
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 733
+    }
+   ],
+   "subtotal": 3649,
+   "gst": 1.82,
+   "qst": 3.64
+  },
+  {
+   "id": 10333,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-07T11:42:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 763
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 308
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 274
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 466
+    }
+   ],
+   "subtotal": 5159,
+   "gst": 2.58,
+   "qst": 5.15
+  },
+  {
+   "id": 10334,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-20T12:05:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 313
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 597
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 656
+    }
+   ],
+   "subtotal": 4982,
+   "gst": 2.49,
+   "qst": 4.97
+  },
+  {
+   "id": 10335,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-17T18:33:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 776
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 429
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 722
+    }
+   ],
+   "subtotal": 4630,
+   "gst": 2.32,
+   "qst": 4.62
+  },
+  {
+   "id": 10336,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-17T10:28:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 791
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 358
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 888
+    }
+   ],
+   "subtotal": 4410,
+   "gst": 2.2,
+   "qst": 4.4
+  },
+  {
+   "id": 10337,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-05T07:54:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 630
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 572
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 357
+    }
+   ],
+   "subtotal": 5165,
+   "gst": 2.58,
+   "qst": 5.15
+  },
+  {
+   "id": 10338,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-05T15:06:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 727
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 557
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 598
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 398
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 302
+    }
+   ],
+   "subtotal": 2582,
+   "gst": 1.29,
+   "qst": 2.58
+  },
+  {
+   "id": 10339,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-14T18:21:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 794
+    }
+   ],
+   "subtotal": 1588,
+   "gst": 0.79,
+   "qst": 1.58
+  },
+  {
+   "id": 10340,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-10T14:25:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 719
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 343
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 734
+    }
+   ],
+   "subtotal": 4717,
+   "gst": 2.36,
+   "qst": 4.71
+  },
+  {
+   "id": 10341,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-17T14:52:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 448
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 775
+    }
+   ],
+   "subtotal": 1671,
+   "gst": 0.84,
+   "qst": 1.67
+  },
+  {
+   "id": 10342,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-08T16:22:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 570
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 442
+    }
+   ],
+   "subtotal": 3036,
+   "gst": 1.52,
+   "qst": 3.03
+  },
+  {
+   "id": 10343,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-09T12:19:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 288
+    }
+   ],
+   "subtotal": 288,
+   "gst": 0.14,
+   "qst": 0.29
+  },
+  {
+   "id": 10344,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-02T18:10:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 653
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 362
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 670
+    }
+   ],
+   "subtotal": 3715,
+   "gst": 1.86,
+   "qst": 3.71
+  },
+  {
+   "id": 10345,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-18T18:21:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 766
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 639
+    }
+   ],
+   "subtotal": 4215,
+   "gst": 2.11,
+   "qst": 4.2
+  },
+  {
+   "id": 10346,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-18T17:58:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 577
+    }
+   ],
+   "subtotal": 1154,
+   "gst": 0.58,
+   "qst": 1.15
+  },
+  {
+   "id": 10347,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-07T18:21:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 597
+    }
+   ],
+   "subtotal": 2388,
+   "gst": 1.19,
+   "qst": 2.38
+  },
+  {
+   "id": 10348,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-02T10:55:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 352
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 276
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 628
+    }
+   ],
+   "subtotal": 2436,
+   "gst": 1.22,
+   "qst": 2.43
+  },
+  {
+   "id": 10349,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-17T08:30:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 568
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 567
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 576
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 610
+    }
+   ],
+   "subtotal": 8674,
+   "gst": 4.34,
+   "qst": 8.65
+  },
+  {
+   "id": 10350,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-03T09:33:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 482
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 621
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 377
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 722
+    }
+   ],
+   "subtotal": 3577,
+   "gst": 1.79,
+   "qst": 3.57
+  },
+  {
+   "id": 10351,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-14T10:20:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 353
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 474
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 411
+    }
+   ],
+   "subtotal": 3177,
+   "gst": 1.59,
+   "qst": 3.17
+  },
+  {
+   "id": 10352,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-18T08:55:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 753
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 396
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 824
+    }
+   ],
+   "subtotal": 5198,
+   "gst": 2.6,
+   "qst": 5.19
+  },
+  {
+   "id": 10353,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-20T18:16:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 306
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 764
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 773
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 823
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 406
+    }
+   ],
+   "subtotal": 5074,
+   "gst": 2.54,
+   "qst": 5.06
+  },
+  {
+   "id": 10354,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T16:46:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 680
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 305
+    },
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 598
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 492
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 487
+    }
+   ],
+   "subtotal": 5623,
+   "gst": 2.81,
+   "qst": 5.61
+  },
+  {
+   "id": 10355,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-17T07:31:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 858
+    }
+   ],
+   "subtotal": 3432,
+   "gst": 1.72,
+   "qst": 3.42
+  },
+  {
+   "id": 10356,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-07T15:21:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 321
+    }
+   ],
+   "subtotal": 321,
+   "gst": 0.16,
+   "qst": 0.32
+  },
+  {
+   "id": 10357,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-19T12:07:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 453
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 669
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 560
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 900
+    }
+   ],
+   "subtotal": 6284,
+   "gst": 3.14,
+   "qst": 6.27
+  },
+  {
+   "id": 10358,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-13T08:25:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 677
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 856
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 533
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 733
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 762
+    }
+   ],
+   "subtotal": 9900,
+   "gst": 4.95,
+   "qst": 9.88
+  },
+  {
+   "id": 10359,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-05T14:55:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 593
+    }
+   ],
+   "subtotal": 2372,
+   "gst": 1.19,
+   "qst": 2.37
+  },
+  {
+   "id": 10360,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-11T16:36:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 292
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 612
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 692
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 410
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 398
+    }
+   ],
+   "subtotal": 7136,
+   "gst": 3.57,
+   "qst": 7.12
+  },
+  {
+   "id": 10361,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-01T16:20:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 812
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 436
+    }
+   ],
+   "subtotal": 3368,
+   "gst": 1.68,
+   "qst": 3.36
+  },
+  {
+   "id": 10362,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-09T07:23:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 531
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 608
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 738
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 510
+    }
+   ],
+   "subtotal": 6476,
+   "gst": 3.24,
+   "qst": 6.46
+  },
+  {
+   "id": 10363,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-05T09:19:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 893
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 532
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 756
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 272
+    }
+   ],
+   "subtotal": 6567,
+   "gst": 3.28,
+   "qst": 6.55
+  },
+  {
+   "id": 10364,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-03T09:27:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 697
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 359
+    }
+   ],
+   "subtotal": 1056,
+   "gst": 0.53,
+   "qst": 1.05
+  },
+  {
+   "id": 10365,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-02T08:03:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 645
+    },
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 894
+    }
+   ],
+   "subtotal": 3474,
+   "gst": 1.74,
+   "qst": 3.47
+  },
+  {
+   "id": 10366,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-20T12:43:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 272
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 365
+    }
+   ],
+   "subtotal": 1002,
+   "gst": 0.5,
+   "qst": 1.0
+  },
+  {
+   "id": 10367,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-01T17:45:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 694
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 668
+    }
+   ],
+   "subtotal": 3366,
+   "gst": 1.68,
+   "qst": 3.36
+  },
+  {
+   "id": 10368,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-19T07:28:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 405
+    },
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 706
+    }
+   ],
+   "subtotal": 1516,
+   "gst": 0.76,
+   "qst": 1.51
+  },
+  {
+   "id": 10369,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-17T07:54:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 655
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 299
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 758
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 410
+    }
+   ],
+   "subtotal": 5719,
+   "gst": 2.86,
+   "qst": 5.7
+  },
+  {
+   "id": 10370,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-07T17:50:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 833
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 591
+    },
+    {
+     "item": "café filtre",
+     "qty": 2,
+     "cents": 573
+    }
+   ],
+   "subtotal": 5176,
+   "gst": 2.59,
+   "qst": 5.16
+  },
+  {
+   "id": 10371,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-14T11:37:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 575
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 875
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 837
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 531
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 297
+    }
+   ],
+   "subtotal": 9336,
+   "gst": 4.67,
+   "qst": 9.31
+  },
+  {
+   "id": 10372,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T18:19:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 1,
+     "cents": 339
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 355
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 366
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 702
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 333
+    }
+   ],
+   "subtotal": 5954,
+   "gst": 2.98,
+   "qst": 5.94
+  },
+  {
+   "id": 10373,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-09T14:41:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 534
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 770
+    }
+   ],
+   "subtotal": 3142,
+   "gst": 1.57,
+   "qst": 3.13
+  },
+  {
+   "id": 10374,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-17T07:28:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 371
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 552
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 610
+    }
+   ],
+   "subtotal": 3808,
+   "gst": 1.9,
+   "qst": 3.8
+  },
+  {
+   "id": 10375,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-04T17:11:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 1,
+     "cents": 333
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 725
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 332
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 601
+    }
+   ],
+   "subtotal": 4914,
+   "gst": 2.46,
+   "qst": 4.9
+  },
+  {
+   "id": 10376,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-15T10:06:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 418
+    },
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 735
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 515
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 414
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 314
+    }
+   ],
+   "subtotal": 6039,
+   "gst": 3.02,
+   "qst": 6.02
+  },
+  {
+   "id": 10377,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-11T13:56:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 311
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 487
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 742
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 515
+    }
+   ],
+   "subtotal": 6879,
+   "gst": 3.44,
+   "qst": 6.86
+  },
+  {
+   "id": 10378,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-19T12:10:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 730
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 826
+    }
+   ],
+   "subtotal": 5398,
+   "gst": 2.7,
+   "qst": 5.38
+  },
+  {
+   "id": 10379,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-01T12:13:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 638
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 760
+    },
+    {
+     "item": "chocolatine",
+     "qty": 3,
+     "cents": 588
+    }
+   ],
+   "subtotal": 5198,
+   "gst": 2.6,
+   "qst": 5.19
+  },
+  {
+   "id": 10380,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-10T11:45:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 716
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 826
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 742
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 2,
+     "cents": 806
+    }
+   ],
+   "subtotal": 8464,
+   "gst": 4.23,
+   "qst": 8.44
+  },
+  {
+   "id": 10381,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-04T10:42:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 680
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 816
+    }
+   ],
+   "subtotal": 2312,
+   "gst": 1.16,
+   "qst": 2.31
+  },
+  {
+   "id": 10382,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-01T11:03:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 353
+    }
+   ],
+   "subtotal": 1059,
+   "gst": 0.53,
+   "qst": 1.06
+  },
+  {
+   "id": 10383,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-08T08:13:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 570
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 777
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 853
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 263
+    }
+   ],
+   "subtotal": 5572,
+   "gst": 2.79,
+   "qst": 5.56
+  },
+  {
+   "id": 10384,
+   "city": "Trois-Rivières",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-20T18:27:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 643
+    }
+   ],
+   "subtotal": 1929,
+   "gst": 0.96,
+   "qst": 1.92
+  },
+  {
+   "id": 10385,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-01T07:03:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 776
+    }
+   ],
+   "subtotal": 2328,
+   "gst": 1.16,
+   "qst": 2.32
+  },
+  {
+   "id": 10386,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-04T09:19:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 414
+    },
+    {
+     "item": "bagel",
+     "qty": 3,
+     "cents": 814
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 628
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 416
+    }
+   ],
+   "subtotal": 6814,
+   "gst": 3.41,
+   "qst": 6.8
+  },
+  {
+   "id": 10387,
+   "city": "Sherbrooke",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-16T16:24:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 823
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 724
+    },
+    {
+     "item": "chocolatine",
+     "qty": 1,
+     "cents": 309
+    },
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 393
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 497
+    }
+   ],
+   "subtotal": 6097,
+   "gst": 3.05,
+   "qst": 6.08
+  },
+  {
+   "id": 10388,
+   "city": "Laval",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-03T12:41:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 292
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 713
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 288
+    },
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 452
+    }
+   ],
+   "subtotal": 3361,
+   "gst": 1.68,
+   "qst": 3.35
+  },
+  {
+   "id": 10389,
+   "city": "Lévis",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-10T13:20:00-05:00",
+   "lines": [
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 325
+    }
+   ],
+   "subtotal": 975,
+   "gst": 0.49,
+   "qst": 0.97
+  },
+  {
+   "id": 10390,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-06T17:50:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 419
+    }
+   ],
+   "subtotal": 1676,
+   "gst": 0.84,
+   "qst": 1.67
+  },
+  {
+   "id": 10391,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-07T15:25:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 1,
+     "cents": 593
+    }
+   ],
+   "subtotal": 593,
+   "gst": 0.3,
+   "qst": 0.59
+  },
+  {
+   "id": 10392,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-08T17:25:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 2,
+     "cents": 693
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 343
+    }
+   ],
+   "subtotal": 2758,
+   "gst": 1.38,
+   "qst": 2.75
+  },
+  {
+   "id": 10393,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": false,
+   "note": null,
+   "placed": "2026-12-09T17:42:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 4,
+     "cents": 339
+    }
+   ],
+   "subtotal": 1356,
+   "gst": 0.68,
+   "qst": 1.35
+  },
+  {
+   "id": 10394,
+   "city": "Montréal",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": "Livrer à la porte \"arrière\"",
+   "placed": "2026-12-04T13:32:00-05:00",
+   "lines": [
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 660
+    },
+    {
+     "item": "café filtre",
+     "qty": 4,
+     "cents": 320
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 322
+    }
+   ],
+   "subtotal": 2262,
+   "gst": 1.13,
+   "qst": 2.26
+  },
+  {
+   "id": 10395,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-01T18:11:00-05:00",
+   "lines": [
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 351
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 4,
+     "cents": 826
+    },
+    {
+     "item": "café filtre",
+     "qty": 3,
+     "cents": 314
+    },
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 379
+    }
+   ],
+   "subtotal": 6464,
+   "gst": 3.23,
+   "qst": 6.45
+  },
+  {
+   "id": 10396,
+   "city": "Gatineau",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-06T07:08:00-05:00",
+   "lines": [
+    {
+     "item": "muffin aux bleuets",
+     "qty": 1,
+     "cents": 326
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 495
+    },
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 846
+    },
+    {
+     "item": "muffin aux bleuets",
+     "qty": 3,
+     "cents": 606
+    },
+    {
+     "item": "croissant",
+     "qty": 3,
+     "cents": 666
+    }
+   ],
+   "subtotal": 7319,
+   "gst": 3.66,
+   "qst": 7.3
+  },
+  {
+   "id": 10397,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-04T08:51:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 4,
+     "cents": 490
+    }
+   ],
+   "subtotal": 1960,
+   "gst": 0.98,
+   "qst": 1.96
+  },
+  {
+   "id": 10398,
+   "city": "Québec",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-11T09:23:00-05:00",
+   "lines": [
+    {
+     "item": "latte",
+     "qty": 2,
+     "cents": 253
+    },
+    {
+     "item": "croissant",
+     "qty": 1,
+     "cents": 612
+    },
+    {
+     "item": "latte",
+     "qty": 3,
+     "cents": 854
+    },
+    {
+     "item": "bagel",
+     "qty": 4,
+     "cents": 829
+    }
+   ],
+   "subtotal": 6996,
+   "gst": 3.5,
+   "qst": 6.98
+  },
+  {
+   "id": 10399,
+   "city": "Longueuil",
+   "zone": "America/Montreal",
+   "paid": true,
+   "note": null,
+   "placed": "2026-12-04T17:45:00-05:00",
+   "lines": [
+    {
+     "item": "chocolatine",
+     "qty": 2,
+     "cents": 884
+    },
+    {
+     "item": "bagel",
+     "qty": 2,
+     "cents": 765
+    },
+    {
+     "item": "latte",
+     "qty": 4,
+     "cents": 690
+    }
+   ],
+   "subtotal": 6058,
+   "gst": 3.03,
+   "qst": 6.04
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+/*
+  jsonvalue_bench.bx: benchmarks (binx bench). The same work as Go's in
+  bench/go, on the same input: bench/orders.json, 177 KB of made-up café
+  orders (bench/make_input.py writes it). Each benchmark reads the file
+  first, as Go's does; "read only" measures that part alone. README.md
+  has the numbers.
+*/
+
+import fs
+import jsonvalue
+
+let INPUT = "bench/orders.json"
+
+private fn input() -> String {
+  fs.read(INPUT) catch ""
+}
+
+private fn orders() -> jsonvalue.Value {
+  jsonvalue.parse(input()) catch jsonvalue.Null
+}
+
+// Reading the file alone, to subtract.
+fn bench_read_only() -> Int {
+  input().len()
+}
+
+// Reading 177 KB into a tree.
+fn bench_parse() -> Int {
+  (orders().get("orders") ?? jsonvalue.Null).len()
+}
+
+// Reading, then writing it back compact.
+fn bench_parse_encode() -> Int {
+  orders().encode().len()
+}
+
+// Reading, then writing it back indented.
+fn bench_parse_pretty() -> Int {
+  orders().pretty().len()
+}
+
+// Reading, then summing every order's subtotal through paths.
+fn bench_parse_walk() -> Int {
+  let v = orders()
+  var sum = 0
+  for o in (v.get("orders") ?? jsonvalue.Null).items() {
+    sum += (o.get("subtotal") ?? jsonvalue.Null).as_int() ?? 0
+    sum += (o.pointer("/lines/0/qty") ?? jsonvalue.Null).as_int() ?? 0
+  }
+  sum
+}
+
+// Reading it twice and comparing the trees (JSON Schema's equality).
+fn bench_parse_equal() -> Int {
+  if jsonvalue.equal(orders(), orders()) {
+    return 1
+  }
+  0
+}
