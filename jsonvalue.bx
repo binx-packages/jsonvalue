@@ -303,11 +303,11 @@ enum Value {
 // ================================================================ objects: Fields
 
 // How many keys an object reaches before a Map index is kept for lookups.
-let INDEX_AT = 9
+let INDEX_AT = 17
 
 /*
   An object's members, in the order they were written. Small objects are
-  searched in order; from 9 keys on, a Map index makes lookups constant.
+  searched in order; from 17 keys on, a Map index makes lookups constant.
 */
 type Fields {
   names: List[String] = []
@@ -603,6 +603,14 @@ fn parse(text: String) -> Value! {
   parse_with(text, Options())
 }
 
+// Whether `text` is one JSON value, by the default options (Go's json.Valid).
+fn valid(text: String) -> Bool {
+  match parse(text) {
+    ok(_) -> true
+    err(_) -> false
+  }
+}
+
 fn parse_with(text: String, o: Options) -> Value! {
   let cx = Ctx(text, text.len(), o)
   if o.max_size > 0 and cx.n > o.max_size {
@@ -677,9 +685,6 @@ private fn first_bad_utf8(data: Bytes) -> Int {
 // utf8_size, for Bytes, with ASCII counted as 1.
 private fn utf8_size_bytes(data: Bytes, i: Int) -> Int {
   let n = data.len()
-  if i >= n {
-    return 0
-  }
   let c = data.byte(i)
   if c < 0x80 {
     return 1
@@ -803,10 +808,12 @@ private fn read_array(cx: Ctx, at: Int, depth: Int) -> Got! {
 }
 
 private fn read_object(cx: Ctx, at: Int, depth: Int) -> Got! {
-  var f = Fields()
+  var names: List[String] = []
+  var vals: List[Value] = []
+  var index: Map[String, Int] = {}
   var i = skip_space(cx, at + 1)
   if i < cx.n and cx.s.byte(i) == 125 {
-    return Got(Obj(f), i + 1)
+    return Got(Obj(Fields()), i + 1)
   }
   while true {
     if i >= cx.n {
@@ -827,8 +834,21 @@ private fn read_object(cx: Ctx, at: Int, depth: Int) -> Got! {
       fail(cx, i, "the text ends before the value of \"{key}\"")?
     }
     let got = read_value(cx, i, depth)
-    f = add_member(cx, f, key, got.value, key_at)
-    if cx.o.max_items > 0 and f.len() > cx.o.max_items {
+    let was = position(names, index, key)
+    if was < 0 {
+      names.push(key)
+      vals.push(got.value)
+      if index.len() > 0 {
+        index[key] = names.len() - 1
+      } else if names.len() >= INDEX_AT {
+        index = index_of(names)
+      }
+    } else if cx.o.duplicates == "error" {
+      fail(cx, key_at, "the key \"{key}\" appears twice in one object")?
+    } else if cx.o.duplicates != "first" {
+      vals[was] = got.value
+    }
+    if cx.o.max_items > 0 and names.len() > cx.o.max_items {
       fail(cx, key_at, "the object has more than {cx.o.max_items} members")?
     }
     i = skip_space(cx, got.at)
@@ -837,7 +857,7 @@ private fn read_object(cx: Ctx, at: Int, depth: Int) -> Got! {
     }
     let c = cx.s.byte(i)
     if c == 125 {
-      return Got(Obj(f), i + 1)
+      return Got(Obj(Fields(names, vals, index)), i + 1)
     }
     if c != 44 {
       fail(cx, i, "expected ',' or '}' after a member, found {found(cx, i)}")?
@@ -850,28 +870,17 @@ private fn read_object(cx: Ctx, at: Int, depth: Int) -> Got! {
 }
 
 // A member added to an object being read, by the duplicate-key policy.
-private fn add_member(cx: Ctx, f: Fields, key: String, v: Value, at: Int) -> Fields! {
-  let i = f.find(key)
-  if i < 0 {
-    var g = f
-    g.names.push(key)
-    g.vals.push(v)
-    if g.index.len() > 0 {
-      g.index[key] = g.names.len() - 1
-    } else if g.names.len() >= INDEX_AT {
-      g.index = index_of(g.names)
+// Where `key` is among the names read so far, or -1.
+private fn position(names: List[String], index: Map[String, Int], key: String) -> Int {
+  if index.len() > 0 {
+    return index[key] ?? -1
+  }
+  for i in 0..names.len() {
+    if names[i] == key {
+      return i
     }
-    return g
   }
-  if cx.o.duplicates == "error" {
-    fail(cx, at, "the key \"{key}\" appears twice in one object")?
-  }
-  if cx.o.duplicates == "first" {
-    return f
-  }
-  var g = f
-  g.vals[i] = v
-  g
+  -1
 }
 
 private fn read_number(cx: Ctx, at: Int) -> Got! {
@@ -940,10 +949,7 @@ private fn number_problem(cx: Ctx, at: Int, bad: Int) -> String {
   if bad > at and cx.s.byte(bad - 1) == 46 {
     return "a number needs digits after its '.', found {found(cx, bad)}"
   }
-  if bad > at and (cx.s.byte(bad - 1) == 101 or cx.s.byte(bad - 1) == 69 or cx.s.byte(bad - 1) == 43 or cx.s.byte(bad - 1) == 45) {
-    return "a number needs digits here, found {found(cx, bad)}"
-  }
-  "a number needs a digit here, found {found(cx, bad)}"
+  "a number needs digits here, found {found(cx, bad)}"
 }
 
 private fn is_digit(c: Int) -> Bool {
@@ -993,15 +999,59 @@ private fn read_string(cx: Ctx, at: Int) -> Got! {
     if cx.o.invalid_utf8 != "replace" {
       fail(cx, i, "byte 0x{hex2(c)} isn't UTF-8: JSON text must be UTF-8")?
     }
-    parts.push(s.slice(from, i))
-    parts.push(REPLACEMENT)
-    i += 1
-    from = i
+    return read_string_repairing(cx, at)
   }
   fail_got(cx, at, "the string that starts here never ends: a '\"' is missing")
 }
 
 let REPLACEMENT = "�"
+
+/*
+  A string holding bytes that aren't UTF-8, each bad run replaced with
+  U+FFFD. Built byte by byte: a String can't be sliced next to such bytes.
+*/
+private fn read_string_repairing(cx: Ctx, at: Int) -> Got! {
+  var out: List[Int] = []
+  var i = at + 1
+  while i < cx.n and cx.s.byte(i) != 34 {
+    let c = cx.s.byte(i)
+    if c < 32 {
+      fail(cx, i, "{control_name(c)} must be escaped inside a string")?
+    }
+    if c == 92 {
+      let e = read_escape(cx, i)
+      let b = (e.value.as_string() ?? "").to_bytes()
+      for k in 0..b.len() {
+        out.push(b.byte(k))
+      }
+      i = e.at
+      continue
+    }
+    let size = if c < 128 { 1 } else { utf8_size(cx.s, i, cx.n) }
+    if size == 0 {
+      out.push(0xEF)
+      out.push(0xBF)
+      out.push(0xBD)
+      i += 1
+      while i < cx.n and is_cont(cx.s.byte(i)) {
+        i += 1
+      }
+      continue
+    }
+    for k in 0..size {
+      out.push(cx.s.byte(i + k))
+    }
+    i += size
+  }
+  if i >= cx.n {
+    fail(cx, at, "the string that starts here never ends: a '\"' is missing")?
+  }
+  let text = String.from_bytes(out) ?? ""
+  if cx.o.max_string > 0 and text.len() > cx.o.max_string {
+    fail(cx, at, "a string of {text.len()} bytes, more than the limit of {cx.o.max_string}")?
+  }
+  Got(Str(text), i + 1)
+}
 
 // One escape after a backslash: the text it stands for, and where reading goes on.
 private fn read_escape(cx: Ctx, at: Int) -> Got! {
@@ -1187,7 +1237,7 @@ private fn found(cx: Ctx, at: Int) -> String {
   if c < 32 {
     return control_name(c)
   }
-  if c >= 128 {
+  if c >= 127 {
     return "byte 0x{hex2(c)}"
   }
   "'{printable(c)}'"

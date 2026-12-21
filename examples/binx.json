@@ -1,0 +1,6 @@
+{
+  "name": "jsonvalue_examples",
+  "dependencies": {
+    "jsonvalue": ".."
+  }
+}

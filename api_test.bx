@@ -1,0 +1,307 @@
+/*
+  api_test.bx: reading values, the paths, changed copies, builders,
+  numbers, writing and equality.
+*/
+
+import jsonvalue
+
+let ORDER = '{"id": 1042, "city": "Montreal", "paid": true, "note": null, "lines": [{"item": "latte", "cents": 525}, {"item": "croissant", "cents": 725}], "gst": 0.63, "qst": 1.25}'
+
+private fn order() -> jsonvalue.Value! {
+  jsonvalue.parse(ORDER)
+}
+
+private fn none_value() -> jsonvalue.Value {
+  jsonvalue.Null
+}
+
+// ================================================================ kinds and accessors
+
+fn test_kinds() -> ! {
+  let o = order()
+  assert_eq(o.kind(), "object")
+  assert(o.is_object(), "object")
+  assert_eq((o.get("id") ?? none_value()).kind(), "number")
+  assert((o.get("id") ?? none_value()).is_number(), "number")
+  assert((o.get("city") ?? none_value()).is_string(), "string")
+  assert((o.get("paid") ?? none_value()).is_bool(), "bool")
+  assert((o.get("note") ?? none_value()).is_null(), "null")
+  assert((o.get("lines") ?? none_value()).is_array(), "array")
+  assert_eq((o.get("paid") ?? none_value()).kind(), "boolean")
+  assert_eq((o.get("note") ?? none_value()).kind(), "null")
+  assert_eq((o.get("city") ?? none_value()).kind(), "string")
+  assert_eq((o.get("lines") ?? none_value()).kind(), "array")
+  assert(not o.is_array(), "not an array")
+}
+
+fn test_accessors() -> ! {
+  let o = order()
+  assert_eq((o.get("city") ?? none_value()).as_string() ?? "", "Montreal")
+  assert_eq((o.get("id") ?? none_value()).as_int() ?? 0, 1042)
+  assert_eq((o.get("paid") ?? none_value()).as_bool() ?? false, true)
+  assert_eq((o.get("gst") ?? none_value()).as_float() ?? 0.0, 0.63)
+  let d: Decimal = 0.63
+  assert(((o.get("gst") ?? none_value()).as_decimal() ?? 0) == d, "decimal")
+  assert_eq((o.get("gst") ?? none_value()).number_text() ?? "", "0.63")
+  assert_eq(((o.get("lines") ?? none_value()).as_array() ?? []).len(), 2)
+  assert_eq((o.as_object() ?? jsonvalue.Fields()).len(), 7)
+  // The wrong kind gives none.
+  let city = o.get("city") ?? none_value()
+  assert_eq(city.as_int() ?? -1, -1)
+  assert_eq(city.as_bool() ?? false, false)
+  assert_eq(city.as_float() ?? -1.0, -1.0)
+  assert((city.as_decimal() ?? 7) == 7, "decimal of a string")
+  assert_eq(city.number_text() ?? "-", "-")
+  assert_eq((city.as_array() ?? []).len(), 0)
+  assert_eq((city.as_object() ?? jsonvalue.Fields()).len(), 0)
+  assert_eq((o.get("id") ?? none_value()).as_string() ?? "-", "-")
+  assert_eq(city.len(), 0)
+  assert_eq(city.keys().len(), 0)
+  assert_eq(city.items().len(), 0)
+  assert_eq(o.items().len(), 7)
+  assert_eq((o.get("lines") ?? none_value()).len(), 2)
+  assert_eq((o.get("lines") ?? none_value()).items().len(), 2)
+  assert_eq(o.keys().join(","), "id,city,paid,note,lines,gst,qst")
+}
+
+fn test_integers() -> ! {
+  for t in ["3", "-12", "1.0", "1e2", "0", "-0.0", "1.50e1"] {
+    assert(jsonvalue.number(t).is_integer(), "{t} is whole")
+  }
+  for t in ["1.5", "1e-1", "0.001"] {
+    assert(not jsonvalue.number(t).is_integer(), "{t} isn't whole")
+  }
+  assert(not jsonvalue.string("1").is_integer(), "a string isn't")
+  assert_eq(jsonvalue.number("1e2").as_int() ?? 0, 100)
+  assert_eq(jsonvalue.number("-0.0").as_int() ?? 9, 0)
+  assert_eq(jsonvalue.number("1.5").as_int() ?? -1, -1)
+  assert_eq(jsonvalue.number("9223372036854775807").as_int() ?? 0, 9223372036854775807)
+  assert_eq(jsonvalue.number("-9223372036854775808").as_int() ?? 0, 1 << 63)
+  assert_eq(jsonvalue.number("9223372036854775808").as_int() ?? -1, -1)
+  assert_eq(jsonvalue.number("1e19").as_int() ?? -1, -1)
+  assert_eq(jsonvalue.number("1e400").as_float() ?? -1.0, -1.0)
+  assert_eq(jsonvalue.number("1e-400").as_float() ?? -1.0, 0.0)
+  assert_eq(jsonvalue.number("-1e-400").as_float() ?? -1.0, 0.0)
+  assert_eq(jsonvalue.number("0").as_float() ?? -1.0, 0.0)
+  assert_eq(jsonvalue.number("2.5").as_float() ?? -1.0, 2.5)
+}
+
+fn test_numbers_compare_exactly() -> ! {
+  assert_eq(jsonvalue.compare_numbers("1", "1.0"), 0)
+  assert_eq(jsonvalue.compare_numbers("10e-1", "0.1e1"), 0)
+  assert_eq(jsonvalue.compare_numbers("0", "-0.0"), 0)
+  assert_eq(jsonvalue.compare_numbers("1e400", "1e399"), 1)
+  assert_eq(jsonvalue.compare_numbers("-1e400", "-1e399"), -1)
+  assert_eq(jsonvalue.compare_numbers("-1", "0"), -1)
+  assert_eq(jsonvalue.compare_numbers("0", "-1"), 1)
+  assert_eq(jsonvalue.compare_numbers("1.25", "1.3"), -1)
+  assert_eq(jsonvalue.compare_numbers("1.3", "1.25"), 1)
+  assert_eq(jsonvalue.compare_numbers("12", "1.25e1"), -1)
+  assert_eq(jsonvalue.compare_numbers("1.25e1", "12"), 1)
+  assert_eq(jsonvalue.compare_numbers("123456789012345678901234567890", "123456789012345678901234567891"), -1)
+  assert_eq(jsonvalue.compare_numbers("1e99999999999999999999", "1e99999999999999999998"), 0)
+  let p = jsonvalue.number_parts("-12.50e2")
+  assert_eq(p.negative, true)
+  assert_eq(p.digits, "125")
+  assert_eq(p.exponent, 1)
+  let z = jsonvalue.number_parts("0.000")
+  assert_eq(z.digits, "")
+  assert_eq(z.exponent, 0)
+}
+
+fn test_number_from_text() -> ! {
+  assert_eq(jsonvalue.number("19.90").number_text() ?? "", "19.90")
+  for bad in ["", "01", "1.", ".5", "+1", "1e", "-", "1x", "NaN"] {
+    let r = jsonvalue.number(bad) catch Invalid {
+      jsonvalue.Null
+    }
+    assert(r.is_null(), "{bad} is refused")
+  }
+}
+
+// ================================================================ making values
+
+fn test_making_values() {
+  assert_eq(jsonvalue.bool(true).encode(), "true")
+  assert_eq(jsonvalue.string("Laval").encode(), "\"Laval\"")
+  assert_eq(jsonvalue.int(-3).encode(), "-3")
+  assert_eq(jsonvalue.float(2.5).encode(), "2.5")
+  assert_eq(jsonvalue.float(1e20).encode(), "1e20")
+  assert_eq(jsonvalue.float(0.0 / 0.0).encode(), "null")
+  assert_eq(jsonvalue.float(1.0 / 0.0).encode(), "null")
+  let price: Decimal = 19.90
+  assert_eq(jsonvalue.decimal(price).encode(), "19.90")
+  assert_eq(jsonvalue.array([jsonvalue.int(1), jsonvalue.Null]).encode(), "[1,null]")
+  assert_eq(jsonvalue.empty_object().encode(), "\{\}")
+  assert_eq(jsonvalue.strings(["Laval", "Lévis"]).encode(), "[\"Laval\",\"Lévis\"]")
+}
+
+type City {
+  name: String
+  people: Int
+  zone: String? = none
+}
+
+fn test_from_any_binx_value() {
+  let c = jsonvalue.from(City(name: "Laval", people: 438366))
+  assert_eq(c.encode(), "\{\"name\":\"Laval\",\"people\":438366,\"zone\":null\}")
+  let m: Map[String, Int] = {"Montreal": 1762949}
+  assert_eq((jsonvalue.from(m).get("Montreal") ?? jsonvalue.Null).as_int() ?? 0, 1762949)
+  assert_eq(jsonvalue.from([1.5, 2.0]).encode(), "[1.5,2.0]")
+}
+
+fn test_builders() {
+  let price: Decimal = 4.75
+  let o = jsonvalue.object()
+    .string("city", "Québec")
+    .int("people", 549459)
+    .float("area", 485.77)
+    .decimal("fare", price)
+    .bool("capital", true)
+    .value("tags", jsonvalue.list().string("vieux").int(1).float(0.5).decimal(price).bool(false).value(jsonvalue.Null).done())
+    .int("people", 549460)
+    .done()
+  assert_eq(o.encode(), "\{\"city\":\"Québec\",\"people\":549460,\"area\":485.77,\"fare\":4.75,\"capital\":true,\"tags\":[\"vieux\",1,0.5,4.75,false,null]\}")
+}
+
+// ================================================================ paths
+
+fn test_get_and_at() -> ! {
+  let o = order()
+  let lines = o.get("lines") ?? none_value()
+  assert_eq((lines.at(0) ?? none_value()).len(), 2)
+  assert_eq(((lines.at(-1) ?? none_value()).get("item") ?? none_value()).as_string() ?? "", "croissant")
+  assert((lines.at(2) ?? jsonvalue.int(7)).is_number(), "past the end")
+  assert((lines.at(-3) ?? jsonvalue.int(7)).is_number(), "before the start")
+  assert((o.at(0) ?? jsonvalue.int(7)).is_number(), "not an array")
+  assert((lines.get("x") ?? jsonvalue.int(7)).is_number(), "not an object")
+  assert(o.has("note"), "has note")
+  assert(not o.has("zone"), "no zone")
+  assert(not lines.has("zone"), "an array has no keys")
+}
+
+fn test_pointer() -> ! {
+  let v = jsonvalue.parse('{"a/b": {"m~n": [10, 20]}, "": 1, "lines": [{"cents": 525}]}')
+  assert_eq((v.pointer("/a~1b/m~0n/1") ?? none_value()).as_int() ?? 0, 20)
+  assert_eq((v.pointer("/") ?? none_value()).as_int() ?? 0, 1)
+  assert_eq((v.pointer("") ?? none_value()).len(), 3)
+  assert_eq((v.pointer("/lines/0/cents") ?? none_value()).as_int() ?? 0, 525)
+  for bad in ["lines", "/lines/01", "/lines/-", "/lines/1", "/lines/x", "/zone", "/a~2b", "/a~", "/lines/0/cents/x", "/lines/99999999999999999999"] {
+    assert(((v.pointer(bad) ?? jsonvalue.string("none")).as_string() ?? "") == "none", "{bad} names nothing")
+  }
+  assert_eq(jsonvalue.escape_pointer("a/b~c"), "a~1b~0c")
+  assert_eq(jsonvalue.pointer_of(["a/b", "0"]), "/a~1b/0")
+  assert_eq((jsonvalue.pointer_parts("/a~1b/0") ?? []).join("|"), "a/b|0")
+  assert_eq((jsonvalue.pointer_parts("x") ?? ["none"]).join(""), "none")
+}
+
+fn test_dotted_paths() -> ! {
+  let v = jsonvalue.parse('{"order": {"city": "Montreal", "lines": [{"cents": 525}, {"cents": 725}], "a.b": 3}}')
+  assert_eq((v.path("order.city") ?? none_value()).as_string() ?? "", "Montreal")
+  assert_eq((v.path("order.lines[1].cents") ?? none_value()).as_int() ?? 0, 725)
+  assert_eq((v.path("order.lines.0.cents") ?? none_value()).as_int() ?? 0, 525)
+  assert_eq((v.path("order.lines[-1].cents") ?? none_value()).as_int() ?? 0, 725)
+  assert_eq((v.path("order[\"a.b\"]") ?? none_value()).as_int() ?? 0, 3)
+  assert_eq((v.path("order['a.b']") ?? none_value()).as_int() ?? 0, 3)
+  assert_eq((v.path("$.order.city") ?? none_value()).as_string() ?? "", "Montreal")
+  assert_eq((v.path("$[\"order\"].city") ?? none_value()).as_string() ?? "", "Montreal")
+  assert_eq((v.path("") ?? none_value()).len(), 1)
+  for bad in ["order.lines[x]", "order.lines[0", "order.zone", "order.lines.x", "order.lines[5]", "order[\"city\"]city", "order.lines.9"] {
+    assert(((v.path(bad) ?? jsonvalue.string("none")).as_string() ?? "") == "none", "{bad} names nothing")
+  }
+}
+
+// ================================================================ changed copies
+
+fn test_changed_copies() -> ! {
+  let o = order()
+  let moved = o.with("city", jsonvalue.string("Laval")).with("zone", jsonvalue.string("America/Montreal"))
+  assert_eq((moved.get("city") ?? none_value()).as_string() ?? "", "Laval")
+  assert_eq(moved.keys().join(","), "id,city,paid,note,lines,gst,qst,zone")
+  assert_eq((o.get("city") ?? none_value()).as_string() ?? "", "Montreal")
+  assert_eq(moved.without("note").without("nothing").keys().join(","), "id,city,paid,lines,gst,qst,zone")
+  assert_eq(jsonvalue.int(1).with("a", jsonvalue.int(2)).encode(), "\{\"a\":2\}")
+  assert_eq(jsonvalue.int(1).without("a").encode(), "1")
+  assert_eq(jsonvalue.array([]).push(jsonvalue.int(1)).push(jsonvalue.int(2)).encode(), "[1,2]")
+  assert_eq(jsonvalue.int(1).push(jsonvalue.int(2)).encode(), "[2]")
+}
+
+fn test_set_pointer() -> ! {
+  let o = order()
+  let a = o.set_pointer("/lines/0/cents", jsonvalue.int(550))
+  assert_eq((a.pointer("/lines/0/cents") ?? none_value()).as_int() ?? 0, 550)
+  let b = a.set_pointer("/lines/-", jsonvalue.object().string("item", "bagel").done())
+  assert_eq((b.pointer("/lines/2/item") ?? none_value()).as_string() ?? "", "bagel")
+  let c = b.set_pointer("/zone", jsonvalue.string("America/Montreal"))
+  assert_eq((c.get("zone") ?? none_value()).as_string() ?? "", "America/Montreal")
+  assert_eq(c.set_pointer("", jsonvalue.int(1)).encode(), "1")
+  for bad in ["/lines/5/cents", "/nowhere/x", "/city/x", "/lines/x"] {
+    let r = c.set_pointer(bad, jsonvalue.int(1)) catch NotFound {
+      jsonvalue.string("not found")
+    }
+    assert_eq(r.as_string() ?? "", "not found")
+  }
+  let r = c.set_pointer("x", jsonvalue.int(1)) catch Invalid {
+    jsonvalue.string("invalid")
+  }
+  assert_eq(r.as_string() ?? "", "invalid")
+}
+
+// ================================================================ objects with many keys
+
+fn test_large_objects_use_an_index() -> ! {
+  var o = jsonvalue.empty_object()
+  for i in 0..40 {
+    o = o.with("k{i}", jsonvalue.int(i))
+  }
+  assert_eq((o.get("k33") ?? none_value()).as_int() ?? 0, 33)
+  o = o.with("k33", jsonvalue.int(-1))
+  assert_eq((o.get("k33") ?? none_value()).as_int() ?? 0, -1)
+  let fewer = o.without("k0")
+  assert_eq((fewer.get("k39") ?? none_value()).as_int() ?? 0, 39)
+  assert_eq(fewer.len(), 39)
+  let f = fewer.as_object() ?? jsonvalue.Fields()
+  assert_eq(f.name(0), "k1")
+  assert_eq(f.value(0).as_int() ?? 0, 1)
+  assert_eq((f.get("zz") ?? jsonvalue.int(5)).as_int() ?? 0, 5)
+  let text = o.encode()
+  let back = jsonvalue.parse(text)
+  assert_eq((back.get("k20") ?? none_value()).as_int() ?? 0, 20)
+  assert(jsonvalue.equal(o, back), "equal after a round trip")
+  var small = fewer
+  for i in 1..30 {
+    small = small.without("k{i}")
+  }
+  assert_eq(small.len(), 10)
+  assert_eq((small.get("k35") ?? none_value()).as_int() ?? 0, 35)
+}
+
+// ================================================================ equality
+
+fn test_equality() -> ! {
+  let a = jsonvalue.parse('{"a": 1, "b": [1.0, "x", null, true, {}]}')
+  let b = jsonvalue.parse('{"b": [1, "x", null, true, {}], "a": 1.00}')
+  assert(jsonvalue.equal(a, b), "same JSON")
+  assert(a.equals(b), "equals")
+  let pairs = [
+    ['1', '2'],
+    ['1', '"1"'],
+    ['"a"', '"b"'],
+    ['"a"', '1'],
+    ['true', 'false'],
+    ['true', '1'],
+    ['null', '0'],
+    ['[1]', '[1, 2]'],
+    ['[1]', '[2]'],
+    ['[1]', '{}'],
+    ['{"a": 1}', '{"a": 2}'],
+    ['{"a": 1}', '{"b": 1}'],
+    ['{"a": 1}', '{"a": 1, "b": 2}'],
+    ['{"a": 1}', '[1]']
+  ]
+  for p in pairs {
+    assert(not jsonvalue.equal(jsonvalue.parse(p[0]), jsonvalue.parse(p[1])), "{p[0]} vs {p[1]}")
+  }
+  assert(jsonvalue.equal(jsonvalue.Null, jsonvalue.Null), "null")
+  assert(jsonvalue.equal(jsonvalue.bool(false), jsonvalue.bool(false)), "false")
+}

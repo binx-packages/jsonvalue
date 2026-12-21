@@ -1,0 +1,298 @@
+/*
+  parse_test.bx: what the reader refuses and says, its options, and the
+  writer's options.
+*/
+
+import fs
+import jsonvalue
+
+// The message of the failure reading `text` with `o`, or "ok".
+private fn problem(text: String, o: jsonvalue.Options) -> String {
+  match jsonvalue.parse_with(text, o) {
+    ok(_) -> "ok"
+    err(e) -> e.message
+  }
+}
+
+private fn plain(text: String) -> String {
+  problem(text, jsonvalue.Options())
+}
+
+// ================================================================ messages
+
+fn test_messages_say_where() -> ! {
+  let cases = [
+    ["", "line 1, column 1: there is no JSON value: the text is empty"],
+    ["  \n ", "line 2, column 2: there is no JSON value: the text is empty"],
+    ["[1,\n 2,\n x]", "line 3, column 2: expected a value, found 'x'"],
+    ["\{\"city\": \"Montréal\" x", "line 1, column 21: expected ',' or '}' after a member, found 'x'"],
+    ["[1 2]", "line 1, column 4: expected ',' or ']' after an array item, found '2'"],
+    ["[1,]", "line 1, column 4: a comma before ']': JSON has no trailing commas"],
+    ["\{\"a\":1,\}", "line 1, column 8: a comma before '}': JSON has no trailing commas"],
+    ["[1", "line 1, column 3: the text ends inside the array opened at line 1, column 1"],
+    ["[1,", "line 1, column 4: the text ends inside the array opened at line 1, column 1"],
+    ["\{\"a\":1", "line 1, column 7: the text ends inside the object opened at line 1, column 1"],
+    ["\{\"a\":1,", "line 1, column 8: the text ends inside the object opened at line 1, column 1"],
+    ["\{", "line 1, column 2: the text ends inside the object opened at line 1, column 1"],
+    ["\{\"a\"", "line 1, column 5: expected ':' after the key \"a\", found the end of the text"],
+    ["\{\"a\":", "line 1, column 6: the text ends before the value of \"a\""],
+    ["\{1:2\}", "line 1, column 2: expected a key in double quotes, found '1'"],
+    ["01", "line 1, column 2: a number can't have a leading zero"],
+    ["1.", "line 1, column 3: a number needs digits after its '.', found the end of the text"],
+    ["1e", "line 1, column 3: a number needs digits here, found the end of the text"],
+    ["1e+x", "line 1, column 4: a number needs digits here, found 'x'"],
+    ["-", "line 1, column 2: a number needs digits here, found the end of the text"],
+    ["-x", "line 1, column 2: a number needs digits here, found 'x'"],
+    ["1 2", "line 1, column 3: '2' after the JSON value: only one value is allowed"],
+    ["tru", "line 1, column 1: expected a value, found 't'"],
+    ["[\"a\tb\"]", "line 1, column 4: a tab must be escaped inside a string"],
+    ["[\"a\nb\"]", "line 1, column 4: a line break must be escaped inside a string"],
+    ["[\"a\rb\"]", "line 1, column 4: a carriage return must be escaped inside a string"],
+    ["\"abc", "line 1, column 1: the string that starts here never ends: a '\"' is missing"],
+    ["\"\\x\"", "line 1, column 2: \\x isn't a JSON escape: the escapes are \\\" \\\\ \\/ \\b \\f \\n \\r \\t \\uXXXX"],
+    ["\"\\", "line 1, column 2: the text ends inside an escape"],
+    ["\"\\u12\"", "line 1, column 2: \\u needs four hex digits"],
+    ["\"\\u12G4\"", "line 1, column 2: \\u needs four hex digits"],
+    ["é", "line 1, column 1: expected a value, found byte 0xC3"]
+  ]
+  for c in cases {
+    assert_eq(plain(c[0]), c[1])
+  }
+}
+
+fn test_control_characters_are_named() -> ! {
+  let bell = String.from_bytes([34, 7, 34]) ?? ""
+  assert_eq(plain(bell), "line 1, column 2: control character U+0007 must be escaped inside a string")
+  let after = String.from_bytes([49, 32, 1]) ?? ""
+  assert_eq(plain(after), "line 1, column 3: control character U+0001 after the JSON value: only one value is allowed")
+  let del = String.from_bytes([127]) ?? ""
+  assert_eq(plain(del), "line 1, column 1: expected a value, found byte 0x7F")
+}
+
+fn test_valid() {
+  assert(jsonvalue.valid("[1, 2]"), "valid")
+  assert(not jsonvalue.valid("[1, 2"), "not valid")
+}
+
+fn test_failures_carry_fields() {
+  match jsonvalue.parse("[1,\n  2,\n  @]") {
+    ok(_) -> assert(false, "should fail")
+    err(e) -> {
+      assert_eq(e.fields["line"] ?? "", "3")
+      assert_eq(e.fields["column"] ?? "", "3")
+      assert_eq(e.fields["offset"] ?? "", "11")
+    }
+  }
+}
+
+// ================================================================ strings
+
+fn test_escapes_are_read() -> ! {
+  let v = jsonvalue.parse("\"\\\"\\\\\\/\\b\\f\\n\\r\\t\\u00e9\\u20AC\\ud83d\\ude00 Montr\\u00E9al\"")
+  let s = v.as_string() ?? ""
+  assert_eq(s.slice(0, 3), "\"\\/")
+  assert_eq(s.byte(3), 8)
+  assert_eq(s.byte(4), 12)
+  assert_eq(s.slice(5, s.len()), "\n\r\té€😀 Montréal")
+}
+
+fn test_lone_surrogates() -> ! {
+  assert_eq(jsonvalue.parse("\"\\ud800x\"").as_string() ?? "", "�x")
+  assert_eq(jsonvalue.parse("\"\\udc00\"").as_string() ?? "", "�")
+  assert_eq(jsonvalue.parse("\"\\ud800\\u0041\"").as_string() ?? "", "�A")
+  let strict = jsonvalue.Options(lone_surrogates: "error")
+  assert_eq(problem("\"\\ud800\"", strict), "line 1, column 2: \\uD800 is half of a surrogate pair, and its other half is missing")
+}
+
+fn test_invalid_utf8() -> ! {
+  let bad = String.from_bytes([34, 0x4C, 0xE9, 0x76, 34]) ?? ""
+  // String.from_bytes refuses it; build it through Bytes instead.
+  assert_eq(bad, "")
+  let bytes = Bytes.from_list([34, 0x4C, 0xE9, 0x76, 0x69, 0x73, 34]) ?? Bytes.from_list([]) ?? fail_bytes()
+  let r = jsonvalue.parse_bytes(bytes, jsonvalue.Options()) catch e {
+    jsonvalue.string(e.message)
+  }
+  assert_eq(r.as_string() ?? "", "line 1, column 3: byte 0xE9 isn't UTF-8: JSON text must be UTF-8")
+  let fixed = jsonvalue.parse_bytes(bytes, jsonvalue.Options(invalid_utf8: "replace"))
+  assert_eq(fixed.as_string() ?? "", "L�vis")
+  let good = Bytes.from_list([34, 0x4C, 0xC3, 0xA9, 0x76, 0x69, 0x73, 34]) ?? fail_bytes()
+  assert_eq(jsonvalue.parse_bytes(good, jsonvalue.Options()).as_string() ?? "", "Lévis")
+}
+
+private fn fail_bytes() -> Bytes {
+  "".to_bytes()
+}
+
+// Each malformed UTF-8 form, inside a string read from bytes and from text.
+fn test_utf8_forms() -> ! {
+  let forms = [
+    [0xC3, 0xA9],
+    [0xE2, 0x82, 0xAC],
+    [0xF0, 0x9F, 0x98, 0x80],
+    [0xC0, 0x80],
+    [0xC3],
+    [0xC3, 0x41],
+    [0xE0, 0x80, 0x80],
+    [0xED, 0xA0, 0x80],
+    [0xE2, 0x82],
+    [0xE2, 0x41, 0x41],
+    [0xF0, 0x80, 0x80, 0x80],
+    [0xF4, 0x90, 0x80, 0x80],
+    [0xF0, 0x9F, 0x98],
+    [0xF0, 0x9F, 0x41, 0x41],
+    [0xF5, 0x80, 0x80, 0x80],
+    [0x80]
+  ]
+  let valid = [true, true, true, false, false, false, false, false, false, false, false, false, false, false, false, false]
+  for i in 0..forms.len() {
+    var list = [34]
+    for b in forms[i] {
+      list.push(b)
+    }
+    list.push(34)
+    let data = Bytes.from_list(list) ?? fail_bytes()
+    let read = match jsonvalue.parse_bytes(data, jsonvalue.Options()) {
+      ok(_) -> true
+      err(_) -> false
+    }
+    assert_eq(read, valid[i])
+    let replaced = jsonvalue.parse_bytes(data, jsonvalue.Options(invalid_utf8: "replace"))
+    assert(replaced.is_string(), "form {i} is replaced")
+
+    // The same bytes read as text, the way fs.read gives them.
+    let path = "/tmp/jsonvalue-utf8-form-{i}.json"
+    fs.write_bytes(path, data)
+    let text = fs.read(path)
+    fs.remove(path)
+    let as_text = match jsonvalue.parse(text) {
+      ok(_) -> true
+      err(_) -> false
+    }
+    assert_eq(as_text, valid[i])
+    assert(jsonvalue.parse_with(text, jsonvalue.Options(invalid_utf8: "replace")).is_string(), "form {i} is replaced in text")
+  }
+}
+
+// ================================================================ limits and policies
+
+fn test_duplicate_keys() -> ! {
+  let text = '{"city": "Montreal", "people": 1, "city": "Laval"}'
+  assert_eq((jsonvalue.parse(text).get("city") ?? jsonvalue.Null).as_string() ?? "", "Laval")
+  assert_eq(jsonvalue.parse(text).keys().join(","), "city,people")
+  let first = jsonvalue.parse_with(text, jsonvalue.Options(duplicates: "first"))
+  assert_eq((first.get("city") ?? jsonvalue.Null).as_string() ?? "", "Montreal")
+  assert_eq(problem(text, jsonvalue.Options(duplicates: "error")), "line 1, column 35: the key \"city\" appears twice in one object")
+  var many: List[String] = []
+  for i in 0..20 {
+    many.push("\"k{i}\": {i}")
+  }
+  many.push("\"k3\": 99")
+  let big = jsonvalue.parse("\{" + many.join(", ") + "\}")
+  assert_eq((big.get("k3") ?? jsonvalue.Null).as_int() ?? 0, 99)
+  assert_eq(big.len(), 20)
+}
+
+fn test_limits() -> ! {
+  assert_eq(problem("[[[1]]]", jsonvalue.Options(max_depth: 2)), "line 1, column 3: nesting deeper than 2 levels")
+  assert_eq(problem("\{\"a\": \{\"b\": 1\}\}", jsonvalue.Options(max_depth: 1)), "line 1, column 7: nesting deeper than 1 levels")
+  assert_eq(problem("[1, 2]", jsonvalue.Options(max_size: 5)), "line 1, column 1: the text is 6 bytes, more than the limit of 5")
+  assert_eq(problem("[1, 2]", jsonvalue.Options(max_size: 0)), "ok")
+  assert_eq(problem("[\"Montreal\"]", jsonvalue.Options(max_string: 4)), "line 1, column 2: a string of 8 bytes, more than the limit of 4")
+  assert_eq(problem("[\"Mon\\u0074real\"]", jsonvalue.Options(max_string: 4)), "line 1, column 2: a string of 8 bytes, more than the limit of 4")
+  assert_eq(problem("[1, 2, 3]", jsonvalue.Options(max_items: 2)), "line 1, column 8: the array has more than 2 items")
+  assert_eq(problem("\{\"a\": 1, \"b\": 2\}", jsonvalue.Options(max_items: 1)), "line 1, column 10: the object has more than 1 members")
+  var deep: List[String] = []
+  for _ in 0..100000 {
+    deep.push("[")
+  }
+  assert_eq(plain(deep.join("")), "line 1, column 513: nesting deeper than 512 levels")
+}
+
+fn test_byte_order_mark() -> ! {
+  let data = Bytes.from_list([0xEF, 0xBB, 0xBF, 0x7B, 0x7D]) ?? fail_bytes()
+  let refused = jsonvalue.parse_bytes(data, jsonvalue.Options()) catch Invalid {
+    jsonvalue.Null
+  }
+  assert(refused.is_null(), "a BOM is refused by default")
+  assert(jsonvalue.parse_bytes(data, jsonvalue.Options(allow_bom: true)).is_object(), "allowed")
+}
+
+// ================================================================ writing
+
+fn test_encoding() -> ! {
+  let v = jsonvalue.parse('{"city": "Montréal", "note": "<b>&\"é\"</b>\n\t\u0001\b\f\r\\\\/", "lines": [1, [], {}], "emoji": "😀", "ls": "\u2028"}')
+  assert_eq(v.encode(), '{"city":"Montréal","note":"<b>&\"é\"</b>\n\t\u0001\b\f\r\\\\/","lines":[1,[],{}],"emoji":"😀","ls":" "}')
+  let html = jsonvalue.encode_with(v, jsonvalue.EncodeOptions(escape_html: true, escape_slash: true))
+  assert_eq(html, '{"city":"Montréal","note":"\u003cb\u003e\u0026\"é\"\u003c\/b\u003e\n\t\u0001\b\f\r\\\\\\/","lines":[1,[],{}],"emoji":"😀","ls":"\u2028"}')
+  let ascii = jsonvalue.encode_with(v, jsonvalue.EncodeOptions(ascii: true))
+  assert_eq(ascii, '{"city":"Montr\u00e9al","note":"<b>&\"\u00e9\"</b>\n\t\u0001\b\f\r\\\\/","lines":[1,[],{}],"emoji":"\ud83d\ude00","ls":"\u2028"}')
+}
+
+fn test_pretty_and_sorted() -> ! {
+  let v = jsonvalue.parse('{"zone": "America/Montreal", "city": "Montreal", "lines": [{"b": 1, "a": 2}], "empty": [], "none": {}}')
+  assert_eq(v.pretty(), """
+    \{
+      "zone": "America/Montreal",
+      "city": "Montreal",
+      "lines": [
+        \{
+          "b": 1,
+          "a": 2
+        \}
+      ],
+      "empty": [],
+      "none": \{\}
+    \}
+    """.trim())
+  assert_eq(jsonvalue.pretty(v), v.pretty())
+  assert_eq(jsonvalue.encode(v), v.encode())
+  let sorted = jsonvalue.encode_with(v, jsonvalue.EncodeOptions(sort_keys: true))
+  assert_eq(sorted, '{"city":"Montreal","empty":[],"lines":[{"a":2,"b":1}],"none":{},"zone":"America/Montreal"}')
+  let tabs = jsonvalue.encode_with(jsonvalue.parse('[1]'), jsonvalue.EncodeOptions(indent: "\t", newline: "\r\n"))
+  assert_eq(tabs, "[\r\n\t1\r\n]")
+  assert(jsonvalue.before("Laval", "Lévis"), "byte order")
+  assert(jsonvalue.before("Lav", "Laval"), "a prefix first")
+  assert(not jsonvalue.before("Laval", "Lav"), "a prefix first")
+}
+
+// A string that isn't UTF-8 (read from a file, say) is written as it is,
+// or with U+FFFD in ascii mode.
+fn test_writing_bytes_that_are_not_utf8() -> ! {
+  let data = Bytes.from_list([34, 0x4C, 0xE9, 34]) ?? fail_bytes()
+  let v = jsonvalue.parse_bytes(data, jsonvalue.Options(invalid_utf8: "replace"))
+  assert_eq(jsonvalue.encode_with(v, jsonvalue.EncodeOptions(ascii: true)), "\"L\\ufffd\"")
+}
+
+// Bytes that aren't UTF-8 inside a string read from a file, with escapes,
+// mistakes and limits after them.
+fn test_repairing_strings_read_as_text() -> ! {
+  let o = jsonvalue.Options(invalid_utf8: "replace")
+  let inputs = [
+    [34, 0x41, 0x80, 0x42, 34],
+    [34, 0x80, 0x80, 0x5C, 0x6E, 0xC3, 0xA9, 34],
+    [34, 0x41, 0x80, 9, 34],
+    [34, 0x41, 0x80],
+    [34, 0x41, 0x80, 0x80],
+    [34, 0x41, 0x80, 0x41, 0x41, 0x41, 34]
+  ]
+  let wants = [
+    "\"A�B\"",
+    "\"�\\né\"",
+    "line 1, column 3: a tab must be escaped inside a string",
+    "line 1, column 1: the string that starts here never ends: a '\"' is missing",
+    "line 1, column 1: the string that starts here never ends: a '\"' is missing",
+    "line 1, column 1: a string of 7 bytes, more than the limit of 5"
+  ]
+  for i in 0..inputs.len() {
+    let path = "/tmp/jsonvalue-repair-{i}.json"
+    fs.write_bytes(path, Bytes.from_list(inputs[i]) ?? fail_bytes())
+    let text = fs.read(path)
+    fs.remove(path)
+    let limited = if i == 5 { jsonvalue.Options(invalid_utf8: "replace", max_string: 5) } else { o }
+    let got = match jsonvalue.parse_with(text, limited) {
+      ok(v) -> v.encode()
+      err(e) -> e.message
+    }
+    assert_eq(got, wants[i])
+  }
+}

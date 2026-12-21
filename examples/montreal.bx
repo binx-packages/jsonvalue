@@ -1,0 +1,68 @@
+/*
+  montreal.bx: the README's examples, run as they're written there.
+
+    cd examples && binx run montreal.bx
+*/
+
+import jsonvalue
+
+type Line {
+  item: String
+  cents: Int
+}
+
+type Order {
+  id: Int
+  city: String
+  lines: List[Line]
+}
+
+fn main() -> ! {
+  // Reading, and walking the tree.
+  let text = '{"id": 1042, "city": "Montréal", "zone": "America/Montreal", "paid": true, "lines": [{"item": "latte", "cents": 525}, {"item": "croissant", "cents": 725}], "gst": 0.63, "qst": 1.25}'
+  let order = jsonvalue.parse(text)
+  print((order.get("city") ?? jsonvalue.Null).as_string() ?? "")
+  print((order.path("lines[1].item") ?? jsonvalue.Null).as_string() ?? "")
+  print((order.pointer("/lines/0/cents") ?? jsonvalue.Null).as_int() ?? 0)
+  print(order.keys().join(", "))
+  for line in (order.get("lines") ?? jsonvalue.Null).items() {
+    print("{(line.get("item") ?? jsonvalue.Null).as_string() ?? ""}: {(line.get("cents") ?? jsonvalue.Null).as_int() ?? 0}")
+  }
+
+  // Matching on the kind of value.
+  match order.get("gst") ?? jsonvalue.Null {
+    Number(t) -> print("gst as written: {t}")
+    _ -> print("no gst")
+  }
+
+  // Numbers keep their text; equality is JSON Schema's.
+  let qst = order.get("qst") ?? jsonvalue.Null
+  print("{qst.as_decimal() ?? 0}  {qst.as_float() ?? 0.0}  {qst.is_integer()}")
+  print(jsonvalue.equal(jsonvalue.parse('[1, {"a": 2.0}]'), jsonvalue.parse('[1.0, {"a": 2}]')))
+  print(jsonvalue.compare_numbers("1e400", "99"))
+
+  // Errors say where.
+  let broken = jsonvalue.parse("\{\"city\": \"Laval\",\n \"people\": 438366,\n\}") catch e {
+    print(e.message)
+    jsonvalue.Null
+  }
+  print(broken.kind())
+
+  // Building and changing.
+  let laval = jsonvalue.object()
+    .string("city", "Laval")
+    .int("people", 438366)
+    .value("tags", jsonvalue.strings(["île Jésus", "rive nord"]))
+    .done()
+  print(laval.encode())
+  let moved = order.with("city", jsonvalue.string("Longueuil")).without("paid")
+  print(moved.set_pointer("/lines/-", jsonvalue.object().string("item", "bagel").int("cents", 350).done()).encode())
+
+  // Any BinX value as a tree.
+  let typed = Order(id: 7, city: "Québec", lines: [Line("chocolatine", 375)])
+  print(jsonvalue.from(typed).pretty())
+
+  // Writing with options.
+  let options = jsonvalue.EncodeOptions(sort_keys: true, ascii: true, escape_html: true)
+  print(jsonvalue.encode_with(jsonvalue.parse('{"zone": "<est>", "city": "Montréal"}'), options))
+}
