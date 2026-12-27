@@ -3,8 +3,8 @@
   writer's options.
 */
 
-import fs
 import jsonvalue
+import net
 
 // The message of the failure reading `text` with `o`, or "ok".
 private fn problem(text: String, o: jsonvalue.Options) -> String {
@@ -123,6 +123,29 @@ private fn fail_bytes() -> Bytes {
   "".to_bytes()
 }
 
+// Text a server sent that isn't UTF-8: `read` gives a connection's bytes as
+// they came, like the body of a web request. A file or a line can't.
+private fn as_it_came(data: Bytes) -> String! {
+  let door = net.listen_on("127.0.0.1", 0)
+  let there = net.connect("127.0.0.1", door.port)
+  assert(there.write_bytes(data), "sent")
+  there.close()
+  let here = match door.accept() {
+    some(conn) -> conn
+    none -> return Unavailable("nobody came")
+  }
+  var text = ""
+  while true {
+    match here.read() {
+      some(piece) -> text += piece
+      none -> break
+    }
+  }
+  here.close()
+  door.close_listener()
+  text
+}
+
 // Each malformed UTF-8 form, inside a string read from bytes and from text.
 fn test_utf8_forms() -> ! {
   let forms = [
@@ -159,11 +182,8 @@ fn test_utf8_forms() -> ! {
     let replaced = jsonvalue.parse_bytes(data, jsonvalue.Options(invalid_utf8: "replace"))
     assert(replaced.is_string(), "form {i} is replaced")
 
-    // The same bytes read as text, the way fs.read gives them.
-    let path = "/tmp/jsonvalue-utf8-form-{i}.json"
-    fs.write_bytes(path, data)
-    let text = fs.read(path)
-    fs.remove(path)
+    // The same bytes in a String, the way a web request's body holds them.
+    let text = as_it_came(data)
     let as_text = match jsonvalue.parse(text) {
       ok(_) -> true
       err(_) -> false
@@ -255,7 +275,7 @@ fn test_pretty_and_sorted() -> ! {
   assert(not jsonvalue.before("Laval", "Lav"), "a prefix first")
 }
 
-// A string that isn't UTF-8 (read from a file, say) is written as it is,
+// A string that isn't UTF-8 (a request's body, say) is written as it is,
 // or with U+FFFD in ascii mode.
 fn test_writing_bytes_that_are_not_utf8() -> ! {
   let data = Bytes.from_list([34, 0x4C, 0xE9, 34]) ?? fail_bytes()
@@ -263,7 +283,7 @@ fn test_writing_bytes_that_are_not_utf8() -> ! {
   assert_eq(jsonvalue.encode_with(v, jsonvalue.EncodeOptions(ascii: true)), "\"L\\ufffd\"")
 }
 
-// Bytes that aren't UTF-8 inside a string read from a file, with escapes,
+// Bytes that aren't UTF-8 inside a string from the network, with escapes,
 // mistakes and limits after them.
 fn test_repairing_strings_read_as_text() -> ! {
   let o = jsonvalue.Options(invalid_utf8: "replace")
@@ -284,10 +304,7 @@ fn test_repairing_strings_read_as_text() -> ! {
     "line 1, column 1: a string of 7 bytes, more than the limit of 5"
   ]
   for i in 0..inputs.len() {
-    let path = "/tmp/jsonvalue-repair-{i}.json"
-    fs.write_bytes(path, Bytes.from_list(inputs[i]) ?? fail_bytes())
-    let text = fs.read(path)
-    fs.remove(path)
+    let text = as_it_came(Bytes.from_list(inputs[i]) ?? fail_bytes())
     let limited = if i == 5 { jsonvalue.Options(invalid_utf8: "replace", max_string: 5) } else { o }
     let got = match jsonvalue.parse_with(text, limited) {
       ok(v) -> v.encode()
