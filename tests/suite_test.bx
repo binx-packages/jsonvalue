@@ -1,5 +1,5 @@
 /*
-  suite_test.bx: the JSONTestSuite parsing cases (testdata/JSONTestSuite,
+  suite_test.bx: the JSONTestSuite parsing cases (tests/data/JSONTestSuite,
   github.com/nst/JSONTestSuite, MIT, see NOTICE).
 
     y_ files must be accepted, n_ files refused; i_ files may go either
@@ -10,7 +10,7 @@
 import fs
 import jsonvalue
 
-let SUITE = "testdata/JSONTestSuite"
+let SUITE = "tests/data/JSONTestSuite"
 
 // Which way each i_ file goes with the default options; the README lists them.
 private fn outcome(name: String) -> String! {

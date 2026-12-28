@@ -2,7 +2,7 @@
 # Runs the package's tests with coverage: ./test.sh [binx test arguments]
 #
 # Every line must run (100%). The JSONTestSuite parsing cases are in
-# testdata/JSONTestSuite (MIT, see NOTICE).
+# tests/data/JSONTestSuite (MIT, see NOTICE).
 set -eu
 cd "$(dirname "$0")"
 

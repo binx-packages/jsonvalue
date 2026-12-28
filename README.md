@@ -324,7 +324,7 @@ Missing, as the table shows: a streaming token reader for many values in one str
 
 ## Speed
 
-The same work in BinX and in Go 1.25's `encoding/json` (into `any`, with `UseNumber` so numbers keep their text as here), on the same input: `bench/orders.json`, 177 KB of made-up café orders with French text (`bench/make_input.py` writes it). Each benchmark reads the file first, in both languages. `binx bench` runs `jsonvalue_bench.bx`; `cd bench/go && go test -bench .` runs the Go side. Apple M1, shared with other builds at the time, so each number is the best of several runs.
+The same work in BinX and in Go 1.25's `encoding/json` (into `any`, with `UseNumber` so numbers keep their text as here), on the same input: `bench/orders.json`, 177 KB of made-up café orders with French text (`bench/make_input.py` writes it). Each benchmark reads the file first, in both languages. `binx bench` runs `bench/jsonvalue_bench.bx`; `cd bench/go && go test -bench .` runs the Go side. Apple M1, shared with other builds at the time, so each number is the best of several runs.
 
 | Benchmark | BinX | BinX `--unchecked` | Go `encoding/json` |
 |---|---|---|---|
@@ -344,7 +344,7 @@ JSONTestSuite's `i_` cases may be accepted or refused. With the default options:
 - **Accepted**: huge and tiny numbers (`1e+9999`, `123e-10000000`, 30-digit integers): they keep their text, `as_float` gives none past Float's range and `as_int` none past 64 bits; lone and inverted surrogates in `\u` escapes (U+FFFD; `lone_surrogates: "error"` refuses them); 500 nested arrays.
 - **Refused**: bytes that aren't UTF-8 (invalid, overlong, truncated, surrogates encoded in UTF-8, past U+10FFFF, Latin-1, UTF-16 with or without a byte order mark; `invalid_utf8: "replace"` accepts them with U+FFFD); a UTF-8 byte order mark (`allow_bom: true` accepts it).
 
-`suite_test.bx` runs every case of the suite.
+`tests/suite_test.bx` runs every case of the suite.
 
 ## Limits
 
@@ -354,4 +354,4 @@ JSONTestSuite's `i_` cases may be accepted or refused. With the default options:
 
 ## License
 
-Apache-2.0: see [LICENSE](LICENSE). The JSONTestSuite files in `testdata/` are MIT: see [NOTICE](NOTICE).
+Apache-2.0: see [LICENSE](LICENSE). The JSONTestSuite files in `tests/data/` are MIT: see [NOTICE](NOTICE).

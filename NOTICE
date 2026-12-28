@@ -3,7 +3,7 @@ Copyright 2026 Israel Pereira and the BinX contributors
 
 This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-testdata/JSONTestSuite holds the parsing cases of JSONTestSuite
+tests/data/JSONTestSuite holds the parsing cases of JSONTestSuite
 (https://github.com/nst/JSONTestSuite, commit 1ef36fa01286573e846ac449e8683f8833c5b26a),
 Copyright (c) 2016 Nicolas Seriot, under the MIT License, whose text is in
-testdata/JSONTestSuite/LICENSE.
+tests/data/JSONTestSuite/LICENSE.
